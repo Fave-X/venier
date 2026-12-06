@@ -482,3 +482,79 @@ def verify_snapshot_bundle(bundle: dict[str, Any], secret: str = "") -> dict[str
         "verdict_counts": recomputed["headline_metrics"]["verdict_counts"],
         "errors": errors,
     }
+
+
+def strip_raw_inputs_for_ui(
+    bundle: dict[str, Any],
+    *,
+    slug: str = "",
+    archetype: str = "",
+    summary_note: str = "",
+    verifier_command: str = "",
+) -> dict[str, Any]:
+    """Return a lightweight UI snapshot omitting raw payloads while keeping receipts & metrics."""
+    ui: dict[str, Any] = {
+        "schema_version": bundle.get("schema_version", "1.0.0"),
+        "generated_at": bundle.get("generated_at") or utc_now_iso(),
+        "slug": slug or None,
+        "archetype": archetype or None,
+        "summary_note": summary_note or None,
+        "verifier_command": verifier_command or None,
+        "wallet": bundle.get("wallet"),
+        "label": bundle.get("label"),
+        "attribution": bundle.get("attribution", ATTRIBUTION_TEXT),
+        "disclaimer": bundle.get("disclaimer", VERDICT_DISCLAIMER),
+        "headline_metrics": bundle.get("headline_metrics"),
+        "venue_leaderboard": bundle.get("venue_leaderboard"),
+        "rwa_session_breakdown": bundle.get("rwa_session_breakdown"),
+        "retention_card": bundle.get("retention_card"),
+        "balance_summary": bundle.get("balance_summary"),
+        "pnl_summary": bundle.get("pnl_summary"),
+        "swaps": bundle.get("swaps") or [],
+        "receipts": bundle.get("receipts") or [],
+    }
+    return ui
+
+
+def build_judge_summary(ui_snapshots: list[dict[str, Any]]) -> dict[str, Any]:
+    """Aggregate curated UI snapshots into a cross-wallet /judge market-structure summary."""
+    all_swaps: list[dict[str, Any]] = []
+    wallet_cards: list[dict[str, Any]] = []
+    total_receipts = 0
+
+    for snap in ui_snapshots:
+        swaps = snap.get("swaps") or []
+        all_swaps.extend(swaps)
+        total_receipts += len(snap.get("receipts") or [])
+        hm = snap.get("headline_metrics") or compute_headline_metrics(swaps)
+        rwa_bd = snap.get("rwa_session_breakdown") or build_rwa_session_breakdown(swaps)
+        wallet_cards.append(
+            {
+                "slug": snap.get("slug"),
+                "archetype": snap.get("archetype"),
+                "label": snap.get("label"),
+                "wallet": snap.get("wallet"),
+                "summary_note": snap.get("summary_note"),
+                "verifier_command": snap.get("verifier_command"),
+                "headline_metrics": hm,
+                "rwa_session_breakdown": rwa_bd,
+                "receipt_count": len(snap.get("receipts") or []),
+            }
+        )
+
+    combined_metrics = compute_headline_metrics(all_swaps)
+    combined_venues = build_venue_leakage_leaderboard(all_swaps)
+    combined_rwa = build_rwa_session_breakdown(all_swaps)
+
+    return {
+        "schema_version": "1.0.0",
+        "generated_at": utc_now_iso(),
+        "attribution": ATTRIBUTION_TEXT,
+        "disclaimer": VERDICT_DISCLAIMER,
+        "total_wallets": len(ui_snapshots),
+        "total_receipts": total_receipts,
+        "headline_metrics": combined_metrics,
+        "venue_leaderboard": combined_venues,
+        "rwa_session_breakdown": combined_rwa,
+        "wallets": wallet_cards,
+    }

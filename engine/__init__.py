@@ -16,7 +16,13 @@ from engine.adjudicator import (
 )
 from engine.coingecko import CoinGeckoClient
 from engine.jupiter import JupiterQuoteClient, compute_split_clip_delta
-from engine.pipeline import audit_wallet, recompute_from_snapshot, verify_snapshot_bundle
+from engine.pipeline import (
+    audit_wallet,
+    build_judge_summary,
+    recompute_from_snapshot,
+    strip_raw_inputs_for_ui,
+    verify_snapshot_bundle,
+)
 from engine.receipts import Receipt, build_sanitized_curl, load_dotenv, sanitize_text, sha256_canonical
 from engine.rwa import classify_us_market_session, is_tokenized_rwa_token
 from engine.solana_rpc import JITO_TIP_ACCOUNTS, SolanaRpcClient, parse_rpc_transaction
@@ -30,6 +36,7 @@ __all__ = [
     "SolanaRpcClient",
     "adjudicate_swap",
     "audit_wallet",
+    "build_judge_summary",
     "build_retention_card",
     "build_rwa_session_breakdown",
     "build_sanitized_curl",
@@ -49,5 +56,6 @@ __all__ = [
     "recompute_from_snapshot",
     "sanitize_text",
     "sha256_canonical",
+    "strip_raw_inputs_for_ui",
     "verify_snapshot_bundle",
 ]

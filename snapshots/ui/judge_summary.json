@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06T22:24:02Z",
+  "attribution": "Data by CoinGecko API",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields.",
+  "total_wallets": 3,
+  "total_receipts": 220,
+  "headline_metrics": {
+    "total_swaps": 41,
+    "scored_swaps": 41,
+    "incomplete_swaps": 0,
+    "swaps_over_100bps": 1,
+    "pct_over_100bps": 2.4,
+    "total_volume_usd": 110479.76,
+    "total_hidden_cost_usd": 341.45,
+    "avg_hidden_cost_bps": 24.03,
+    "volume_weighted_cost_bps": 30.91,
+    "verdict_counts": {
+      "FAIR": 34,
+      "THIN-BOOK": 3,
+      "ROUTING-LEAK": 4,
+      "SANDWICH-PATTERN": 0,
+      "INCOMPLETE": 0
+    },
+    "worst_venue": "zerofi",
+    "best_venue": "pumpswap"
+  },
+  "venue_leaderboard": [
+    {
+      "pool_dex": "zerofi",
+      "swap_count": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 87804.57,
+      "total_hidden_cost_usd": 227.01,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 24.11,
+      "volume_weighted_cost_bps": 25.85
+    },
+    {
+      "pool_dex": "humidifi",
+      "swap_count": 2,
+      "scored_swaps": 2,
+      "total_volume_usd": 8429.61,
+      "total_hidden_cost_usd": 51.99,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 49.94,
+      "volume_weighted_cost_bps": 61.68
+    },
+    {
+      "pool_dex": "meteora",
+      "swap_count": 10,
+      "scored_swaps": 10,
+      "total_volume_usd": 4981.49,
+      "total_hidden_cost_usd": 40.14,
+      "adverse_swaps_over_100bps": 1,
+      "sandwich_count": 0,
+      "avg_cost_bps": 24.34,
+      "volume_weighted_cost_bps": 80.58
+    },
+    {
+      "pool_dex": "orca",
+      "swap_count": 5,
+      "scored_swaps": 5,
+      "total_volume_usd": 5638.24,
+      "total_hidden_cost_usd": 13.58,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 25.64,
+      "volume_weighted_cost_bps": 24.09
+    },
+    {
+      "pool_dex": "raydium-clmm",
+      "swap_count": 11,
+      "scored_swaps": 11,
+      "total_volume_usd": 3149.41,
+      "total_hidden_cost_usd": 6.85,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 10.28,
+      "volume_weighted_cost_bps": 21.75
+    },
+    {
+      "pool_dex": "raydium",
+      "swap_count": 3,
+      "scored_swaps": 3,
+      "total_volume_usd": 255.63,
+      "total_hidden_cost_usd": 1.05,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 43.56,
+      "volume_weighted_cost_bps": 41.07
+    },
+    {
+      "pool_dex": "byreal",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 127.45,
+      "total_hidden_cost_usd": 0.43,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 33.46,
+      "volume_weighted_cost_bps": 33.74
+    },
+    {
+      "pool_dex": "pumpswap",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 93.36,
+      "total_hidden_cost_usd": 0.41,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 43.73,
+      "volume_weighted_cost_bps": 43.92
+    }
+  ],
+  "rwa_session_breakdown": {
+    "rwa_swap_count": 9,
+    "us_market_hours": {
+      "swap_count": 0,
+      "avg_cost_bps": null,
+      "total_hidden_cost_usd": 0
+    },
+    "off_hours_and_weekend": {
+      "swap_count": 9,
+      "avg_cost_bps": 5.21,
+      "total_hidden_cost_usd": 6.46
+    },
+    "off_hours_penalty_multiplier": null
+  },
+  "wallets": [
+    {
+      "slug": "meme-longtail",
+      "archetype": "Long-Tail / Thin-Pool DEX",
+      "label": "Long-Tail & Meme DEX Trader",
+      "wallet": "48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp",
+      "summary_note": "Active Solana long-tail trader executing across thin AMM pools (PumpSwap / Meteora / Raydium) where liquidity depth drives slippage.",
+      "verifier_command": "python verify_snapshot.py snapshots/full/meme-longtail.full.json",
+      "headline_metrics": {
+        "total_swaps": 11,
+        "scored_swaps": 11,
+        "incomplete_swaps": 0,
+        "swaps_over_100bps": 1,
+        "pct_over_100bps": 9.1,
+        "total_volume_usd": 100936.47,
+        "total_hidden_cost_usd": 318.51,
+        "avg_hidden_cost_bps": 36.81,
+        "volume_weighted_cost_bps": 31.56,
+        "verdict_counts": {
+          "FAIR": 7,
+          "THIN-BOOK": 2,
+          "ROUTING-LEAK": 2,
+          "SANDWICH-PATTERN": 0,
+          "INCOMPLETE": 0
+        },
+        "worst_venue": "zerofi",
+        "best_venue": "raydium-clmm"
+      },
+      "rwa_session_breakdown": {
+        "rwa_swap_count": 0,
+        "us_market_hours": {
+          "swap_count": 0,
+          "avg_cost_bps": null,
+          "total_hidden_cost_usd": 0.0
+        },
+        "off_hours_and_weekend": {
+          "swap_count": 0,
+          "avg_cost_bps": null,
+          "total_hidden_cost_usd": 0.0
+        },
+        "off_hours_penalty_multiplier": null
+      },
+      "receipt_count": 56
+    },
+    {
+      "slug": "xstocks-rwa",
+      "archetype": "Tokenized Equities & RWA",
+      "label": "Tokenized Stocks (xStocks / Ondo) Trader",
+      "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+      "summary_note": "Solana tokenized equity/RWA trader audited across U.S. regular market hours vs. off-hours/weekend liquidity regimes.",
+      "verifier_command": "python verify_snapshot.py snapshots/full/xstocks-rwa.full.json",
+      "headline_metrics": {
+        "total_swaps": 15,
+        "scored_swaps": 15,
+        "incomplete_swaps": 0,
+        "swaps_over_100bps": 0,
+        "pct_over_100bps": 0.0,
+        "total_volume_usd": 8868.03,
+        "total_hidden_cost_usd": 20.72,
+        "avg_hidden_cost_bps": 14.22,
+        "volume_weighted_cost_bps": 23.36,
+        "verdict_counts": {
+          "FAIR": 13,
+          "THIN-BOOK": 0,
+          "ROUTING-LEAK": 2,
+          "SANDWICH-PATTERN": 0,
+          "INCOMPLETE": 0
+        },
+        "worst_venue": "orca",
+        "best_venue": "raydium"
+      },
+      "rwa_session_breakdown": {
+        "rwa_swap_count": 9,
+        "us_market_hours": {
+          "swap_count": 0,
+          "avg_cost_bps": null,
+          "total_hidden_cost_usd": 0
+        },
+        "off_hours_and_weekend": {
+          "swap_count": 9,
+          "avg_cost_bps": 5.21,
+          "total_hidden_cost_usd": 6.46
+        },
+        "off_hours_penalty_multiplier": null
+      },
+      "receipt_count": 75
+    },
+    {
+      "slug": "tight-router",
+      "archetype": "Deep-Liquidity Router Benchmark",
+      "label": "Tight-Execution Router Benchmark",
+      "wallet": "DAqCpTpQN1JNCDYLXWir28q1J2eXSufiNNADsSnUQTBZ",
+      "summary_note": "Benchmark wallet routing predominantly through deep-liquidity Solana CLMM/aggregator venues with tight bps execution.",
+      "verifier_command": "python verify_snapshot.py snapshots/full/tight-router.full.json",
+      "headline_metrics": {
+        "total_swaps": 15,
+        "scored_swaps": 15,
+        "incomplete_swaps": 0,
+        "swaps_over_100bps": 0,
+        "pct_over_100bps": 0.0,
+        "total_volume_usd": 675.26,
+        "total_hidden_cost_usd": 2.22,
+        "avg_hidden_cost_bps": 24.48,
+        "volume_weighted_cost_bps": 32.88,
+        "verdict_counts": {
+          "FAIR": 14,
+          "THIN-BOOK": 1,
+          "ROUTING-LEAK": 0,
+          "SANDWICH-PATTERN": 0,
+          "INCOMPLETE": 0
+        },
+        "worst_venue": "zerofi",
+        "best_venue": "raydium-clmm"
+      },
+      "rwa_session_breakdown": {
+        "rwa_swap_count": 0,
+        "us_market_hours": {
+          "swap_count": 0,
+          "avg_cost_bps": null,
+          "total_hidden_cost_usd": 0.0
+        },
+        "off_hours_and_weekend": {
+          "swap_count": 0,
+          "avg_cost_bps": null,
+          "total_hidden_cost_usd": 0.0
+        },
+        "off_hours_penalty_multiplier": null
+      },
+      "receipt_count": 89
+    }
+  ]
+}

@@ -476,6 +476,21 @@ def adjudicate_swap(
     pool_reserve_usd = _extract_pool_reserve_usd(pool_details)
     sandwich_proof = detect_sandwich_pattern(swap, pool_trades)
     token_risk = evaluate_token_risk(token_info, top_holders)
+
+    if not token_risk.get("symbol") or not token_risk.get("name"):
+        for ohlcv_src in (pool_ohlcv_1s, pool_ohlcv_1m, token_ohlcv_1m):
+            if not isinstance(ohlcv_src, dict):
+                continue
+            base_meta = ((ohlcv_src.get("meta") or {}).get("base")) or {}
+            base_addr = _strip_solana_prefix(base_meta.get("address"))
+            if base_addr and base_addr == target_token:
+                if not token_risk.get("symbol") and base_meta.get("symbol"):
+                    token_risk["symbol"] = str(base_meta["symbol"]).strip()
+                if not token_risk.get("name") and base_meta.get("name"):
+                    token_risk["name"] = str(base_meta["name"]).strip()
+                if token_risk.get("symbol") and token_risk.get("name"):
+                    break
+
     rwa_info = is_tokenized_rwa_token(
         target_token,
         symbol=token_risk.get("symbol"),

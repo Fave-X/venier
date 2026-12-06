@@ -209,3 +209,16 @@ class CoinGeckoClient:
             f"/onchain/simple/networks/solana/token_price/{joined}",
             tag="token_price",
         )
+
+    def get_megafilter_pools(self, params: dict[str, Any] | None = None) -> tuple[str, Any]:
+        return self._get("/onchain/pools/megafilter", params=params, tag="megafilter_pools")
+
+    def search_pools(self, query: str, *, network: str = "solana") -> tuple[str, Any]:
+        return self._get(
+            "/onchain/search/pools",
+            params={"query": query, "network": network},
+            tag="search_pools",
+        )
+
+    def get_token_pools(self, token: str) -> tuple[str, Any]:
+        return self._get(f"/onchain/networks/solana/tokens/{token}/pools", tag="token_pools")

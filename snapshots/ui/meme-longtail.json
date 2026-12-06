@@ -1,0 +1,1984 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-06T22:20:57Z",
+  "slug": "meme-longtail",
+  "archetype": "Long-Tail / Thin-Pool DEX",
+  "summary_note": "Active Solana long-tail trader executing across thin AMM pools (PumpSwap / Meteora / Raydium) where liquidity depth drives slippage.",
+  "verifier_command": "python verify_snapshot.py snapshots/full/meme-longtail.full.json",
+  "wallet": "48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp",
+  "label": "Long-Tail & Meme DEX Trader",
+  "attribution": "Data by CoinGecko API",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields.",
+  "headline_metrics": {
+    "total_swaps": 11,
+    "scored_swaps": 11,
+    "incomplete_swaps": 0,
+    "swaps_over_100bps": 1,
+    "pct_over_100bps": 9.1,
+    "total_volume_usd": 100936.47,
+    "total_hidden_cost_usd": 318.51,
+    "avg_hidden_cost_bps": 36.81,
+    "volume_weighted_cost_bps": 31.56,
+    "verdict_counts": {
+      "FAIR": 7,
+      "THIN-BOOK": 2,
+      "ROUTING-LEAK": 2,
+      "SANDWICH-PATTERN": 0,
+      "INCOMPLETE": 0
+    },
+    "worst_venue": "zerofi",
+    "best_venue": "raydium-clmm"
+  },
+  "venue_leaderboard": [
+    {
+      "pool_dex": "zerofi",
+      "swap_count": 4,
+      "scored_swaps": 4,
+      "total_volume_usd": 87558.33,
+      "total_hidden_cost_usd": 226.11,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 27.68,
+      "volume_weighted_cost_bps": 25.82
+    },
+    {
+      "pool_dex": "humidifi",
+      "swap_count": 2,
+      "scored_swaps": 2,
+      "total_volume_usd": 8429.61,
+      "total_hidden_cost_usd": 51.99,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 49.94,
+      "volume_weighted_cost_bps": 61.68
+    },
+    {
+      "pool_dex": "meteora",
+      "swap_count": 3,
+      "scored_swaps": 3,
+      "total_volume_usd": 4760.77,
+      "total_hidden_cost_usd": 39.61,
+      "adverse_swaps_over_100bps": 1,
+      "sandwich_count": 0,
+      "avg_cost_bps": 32.69,
+      "volume_weighted_cost_bps": 83.2
+    },
+    {
+      "pool_dex": "byreal",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 127.45,
+      "total_hidden_cost_usd": 0.43,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 33.46,
+      "volume_weighted_cost_bps": 33.74
+    },
+    {
+      "pool_dex": "raydium-clmm",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 60.31,
+      "total_hidden_cost_usd": 0.38,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 62.73,
+      "volume_weighted_cost_bps": 63.01
+    }
+  ],
+  "rwa_session_breakdown": {
+    "rwa_swap_count": 0,
+    "us_market_hours": {
+      "swap_count": 0,
+      "avg_cost_bps": null,
+      "total_hidden_cost_usd": 0.0
+    },
+    "off_hours_and_weekend": {
+      "swap_count": 0,
+      "avg_cost_bps": null,
+      "total_hidden_cost_usd": 0.0
+    },
+    "off_hours_penalty_multiplier": null
+  },
+  "retention_card": {
+    "title": "How to Cut Your Next Loss",
+    "lines": [
+      "1. 61.6% of your hidden cost ($196.34) came from routing to stale/suboptimal pools -> compare Jupiter's canonical route before signing.",
+      "2. Split orders above $5,211 into <= $1,303 clips via Jupiter DCA / limit orders to cut AMM price impact.",
+      "3. Live Jupiter quote check on HYPE shows splitting into 4 clips saves ~5.1 bps ($9.31)."
+    ],
+    "total_hidden_cost_usd": 318.51,
+    "thin_pool_cost_usd": 0.39,
+    "routing_leak_cost_usd": 196.34,
+    "sandwich_cost_usd": 0,
+    "recommended_max_clip_usd": 1303.0,
+    "jupiter_split_simulation": {
+      "splits": 4,
+      "single_impact_bps": 0.0,
+      "split_impact_bps": 1.11,
+      "estimated_bps_saved": 5.12,
+      "estimated_usd_saved": 9.31,
+      "single_out_amount": "289324311116",
+      "split_out_amount_total": "289472519880",
+      "input_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "output_mint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "clip_usd": 18181.11,
+      "receipt_ids": [
+        "jup_0001_single",
+        "jup_0002_split"
+      ]
+    }
+  },
+  "balance_summary": {
+    "total_value_usd": 302754.38,
+    "total_holdings": 11,
+    "returned_holdings": 11,
+    "unvalued_count": 5,
+    "unvalued_tokens": [
+      {
+        "address": "5efFaXFRzboTRG6KoZf2nYCqTeehciRTfsTD5Z3cT6kB",
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "balance": "27.747246",
+        "total_reserve_in_usd": "4.0408864",
+        "flag": "UNVALUED_OR_SPOOFED_TOKEN"
+      },
+      {
+        "address": "8zqDbVi4W8FFaaSsEhhqAodNKYo4bBJW9vFCFmmPzDSd",
+        "symbol": "STONK",
+        "name": "STONK",
+        "balance": "189423.436701",
+        "total_reserve_in_usd": "2.2676773",
+        "flag": "UNVALUED_OR_SPOOFED_TOKEN"
+      },
+      {
+        "address": "98sLkYNwREKRB2WrPqwDeBzHKuYvGKGNPjAyYnjBKi66",
+        "symbol": null,
+        "name": null,
+        "balance": "1.0",
+        "total_reserve_in_usd": null,
+        "flag": "UNVALUED_OR_SPOOFED_TOKEN"
+      },
+      {
+        "address": "GonTPWwnry4TpLNLy1GWuySjAuuLyqJyxC9Q6ecfXwgK",
+        "symbol": "STONK",
+        "name": "STONK",
+        "balance": "21.28",
+        "total_reserve_in_usd": "0.000800246",
+        "flag": "UNVALUED_OR_SPOOFED_TOKEN"
+      },
+      {
+        "address": "H6SHtcCbt1kk2Y2dZRNosvRD9bs3rd1cMJjXhZNa9Mx5",
+        "symbol": "USDC",
+        "name": "USD Coin",
+        "balance": "188998.366419",
+        "total_reserve_in_usd": "0.7366677",
+        "flag": "UNVALUED_OR_SPOOFED_TOKEN"
+      }
+    ]
+  },
+  "pnl_summary": {
+    "total_realized_pnl_usd": "303105.0662730844",
+    "total_unrealized_pnl_usd": "-72838.13702517671",
+    "total_tokens": 10
+  },
+  "swaps": [
+    {
+      "trade_id": "solana_478344928_r7gCepXnPyoNEdf644bMDJDweGJ2rhkJATZF3a9fc8VPZEQEErmyP9zhGrFVxMTzRbhttJQU8nBbnhCNSM8rS6B_35_1796594978",
+      "tx_hash": "r7gCepXnPyoNEdf644bMDJDweGJ2rhkJATZF3a9fc8VPZEQEErmyP9zhGrFVxMTzRbhttJQU8nBbnhCNSM8rS6B",
+      "block_number": 478344928,
+      "block_timestamp": "2026-12-06T22:09:24Z",
+      "trade_epoch": 1796594964,
+      "pool_address": "8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+      "pool_dex": "humidifi",
+      "kind": "buy",
+      "from_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "to_token_address": "So11111111111111111111111111111111111111112",
+      "from_token_amount": 3212.1157,
+      "to_token_amount": 52.350924317,
+      "target_token": "So11111111111111111111111111111111111111112",
+      "target_symbol": "SOL",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 3218.1465,
+      "fill_price_usd": 61.4725831,
+      "ref_price_usd": 61.47066265,
+      "pool_slippage_bps": 0.31,
+      "cross_pool_leak_bps": null,
+      "hidden_cost_bps": 0.31,
+      "hidden_cost_usd": 0.0998,
+      "pool_reserve_usd": 100903.4,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+0.31 bps vs second open).",
+      "benchmark_meta": {
+        "ref_price_usd": 61.47066264732221,
+        "candle_ts": 1796594964,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "SOL",
+        "name": "Wrapped SOL",
+        "decimals": 9,
+        "mint_authority": "no",
+        "freeze_authority": "no",
+        "gt_score": 89.61,
+        "gt_verified": true,
+        "top_10_holder_pct": 59.55,
+        "categories": [],
+        "flags": [
+          "HIGH_TOP10_CONCENTRATION"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:09:24-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/r7gCepXnPyoNEdf644bMDJDweGJ2rhkJATZF3a9fc8VPZEQEErmyP9zhGrFVxMTzRbhttJQU8nBbnhCNSM8rS6B"
+      },
+      "solscan_url": "https://solscan.io/tx/r7gCepXnPyoNEdf644bMDJDweGJ2rhkJATZF3a9fc8VPZEQEErmyP9zhGrFVxMTzRbhttJQU8nBbnhCNSM8rS6B",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0004_pool_details",
+        "cg_0005_pool_trades",
+        "cg_0006_pool_ohlcv_second",
+        "cg_0007_pool_ohlcv_minute",
+        "cg_0008_token_ohlcv_minute",
+        "cg_0009_token_info",
+        "cg_0010_token_top_holders"
+      ]
+    },
+    {
+      "trade_id": "solana_478344058_4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4_59478011_1796594784",
+      "tx_hash": "4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4",
+      "block_number": 478344058,
+      "block_timestamp": "2026-12-06T22:06:20Z",
+      "trade_epoch": 1796594780,
+      "pool_address": "Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u",
+      "pool_dex": "zerofi",
+      "kind": "buy",
+      "from_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 18179.8508430473,
+      "to_token_amount": 287.08194,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 18181.1077,
+      "fill_price_usd": 63.33072596,
+      "ref_price_usd": 62.78943892,
+      "pool_slippage_bps": 10.02,
+      "cross_pool_leak_bps": 86.21,
+      "hidden_cost_bps": 86.21,
+      "hidden_cost_usd": 156.7393,
+      "pool_reserve_usd": 132599.38,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +86.21 bps vs canonical token reference (pool slippage 10.02 bps).",
+      "benchmark_meta": {
+        "ref_price_usd": 62.78943892042951,
+        "candle_ts": 1796594760,
+        "resolution": "minute",
+        "price_field": "open",
+        "gap_sec": 20,
+        "benchmark_scope": "token_canonical_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:06:20-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": true,
+        "slot": 478344058,
+        "block_time": 1796594780,
+        "tx_status": "ok",
+        "fee_lamports": 77285056,
+        "fee_sol": 0.077285056,
+        "base_fee_lamports": 5000,
+        "priority_fee_lamports": 77280056,
+        "jito_tip_lamports": 23657160,
+        "jito_tip_account": "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
+        "solscan_url": "https://solscan.io/tx/4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4"
+      },
+      "solscan_url": "https://solscan.io/tx/4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0011_pool_details",
+        "cg_0012_pool_trades",
+        "cg_0013_pool_ohlcv_second",
+        "cg_0014_pool_ohlcv_minute",
+        "cg_0015_token_ohlcv_minute",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "rpc_0001_getTransaction"
+      ]
+    },
+    {
+      "trade_id": "solana_478344058_4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4_88_1796594783",
+      "tx_hash": "4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4",
+      "block_number": 478344058,
+      "block_timestamp": "2026-12-06T22:06:20Z",
+      "trade_epoch": 1796594780,
+      "pool_address": "CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk",
+      "pool_dex": "raydium-clmm",
+      "kind": "buy",
+      "from_token_address": "So11111111111111111111111111111111111111112",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 0.982705214,
+      "to_token_amount": 0.954583578,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "volume_usd": 60.3138,
+      "fill_price_usd": 63.18331155,
+      "ref_price_usd": 62.78943892,
+      "pool_slippage_bps": 5.41,
+      "cross_pool_leak_bps": 62.73,
+      "hidden_cost_bps": 62.73,
+      "hidden_cost_usd": 0.3783,
+      "pool_reserve_usd": 36543.7,
+      "verdict": "THIN-BOOK",
+      "reason": "Adverse impact of +62.73 bps driven by thin pool reserves ($36,544).",
+      "benchmark_meta": {
+        "ref_price_usd": 62.78943892042951,
+        "candle_ts": 1796594760,
+        "resolution": "minute",
+        "price_field": "open",
+        "gap_sec": 20,
+        "benchmark_scope": "token_canonical_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:06:20-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": true,
+        "slot": 478344058,
+        "block_time": 1796594780,
+        "tx_status": "ok",
+        "fee_lamports": 77285056,
+        "fee_sol": 0.077285056,
+        "base_fee_lamports": 5000,
+        "priority_fee_lamports": 77280056,
+        "jito_tip_lamports": 23657160,
+        "jito_tip_account": "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
+        "solscan_url": "https://solscan.io/tx/4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4"
+      },
+      "solscan_url": "https://solscan.io/tx/4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0015_token_ohlcv_minute",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0018_pool_details",
+        "cg_0019_pool_trades",
+        "cg_0020_pool_ohlcv_second",
+        "cg_0021_pool_ohlcv_minute",
+        "rpc_0001_getTransaction"
+      ]
+    },
+    {
+      "trade_id": "solana_478344058_4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4_83_1796594783",
+      "tx_hash": "4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4",
+      "block_number": 478344058,
+      "block_timestamp": "2026-12-06T22:06:20Z",
+      "trade_epoch": 1796594780,
+      "pool_address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+      "pool_dex": "meteora",
+      "kind": "buy",
+      "from_token_address": "So11111111111111111111111111111111111111112",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 63.788486243,
+      "to_token_amount": 61.937714274,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "volume_usd": 3928.2398,
+      "fill_price_usd": 63.42242126,
+      "ref_price_usd": 62.78943892,
+      "pool_slippage_bps": 9.53,
+      "cross_pool_leak_bps": 100.81,
+      "hidden_cost_bps": 100.81,
+      "hidden_cost_usd": 39.6006,
+      "pool_reserve_usd": 417491.09,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +100.81 bps vs canonical token reference (pool slippage 9.53 bps).",
+      "benchmark_meta": {
+        "ref_price_usd": 62.78943892042951,
+        "candle_ts": 1796594760,
+        "resolution": "minute",
+        "price_field": "open",
+        "gap_sec": 20,
+        "benchmark_scope": "token_canonical_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:06:20-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": true,
+        "slot": 478344058,
+        "block_time": 1796594780,
+        "tx_status": "ok",
+        "fee_lamports": 77285056,
+        "fee_sol": 0.077285056,
+        "base_fee_lamports": 5000,
+        "priority_fee_lamports": 77280056,
+        "jito_tip_lamports": 23657160,
+        "jito_tip_account": "ADuUkR4vqLUMWXxW9gh6D6L8pMSawimctcNZ5pGwDcEt",
+        "solscan_url": "https://solscan.io/tx/4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4"
+      },
+      "solscan_url": "https://solscan.io/tx/4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0015_token_ohlcv_minute",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0022_pool_details",
+        "cg_0023_pool_trades",
+        "cg_0024_pool_ohlcv_second",
+        "cg_0025_pool_ohlcv_minute",
+        "rpc_0001_getTransaction"
+      ]
+    },
+    {
+      "trade_id": "solana_478343165_5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G_94588114_1796594595",
+      "tx_hash": "5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "block_number": 478343165,
+      "block_timestamp": "2026-12-06T22:03:08Z",
+      "trade_epoch": 1796594588,
+      "pool_address": "Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u",
+      "pool_dex": "zerofi",
+      "kind": "buy",
+      "from_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 25121.2022563892,
+      "to_token_amount": 397.83861,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 25135.4752,
+      "fill_price_usd": 63.18008005,
+      "ref_price_usd": 63.23605028,
+      "pool_slippage_bps": -15.97,
+      "cross_pool_leak_bps": -8.85,
+      "hidden_cost_bps": -8.85,
+      "hidden_cost_usd": 0.0,
+      "pool_reserve_usd": 132599.38,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (-8.85 bps vs minute prior_close).",
+      "benchmark_meta": {
+        "ref_price_usd": 63.23605027503293,
+        "candle_ts": 1796594520,
+        "resolution": "minute",
+        "price_field": "prior_close",
+        "gap_sec": 68,
+        "benchmark_scope": "token_canonical_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:03:08-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G"
+      },
+      "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0011_pool_details",
+        "cg_0012_pool_trades",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0026_pool_ohlcv_second",
+        "cg_0027_pool_ohlcv_minute",
+        "cg_0028_token_ohlcv_minute"
+      ]
+    },
+    {
+      "trade_id": "solana_478343165_5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G_94588110_1796594595",
+      "tx_hash": "5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "block_number": 478343165,
+      "block_timestamp": "2026-12-06T22:03:08Z",
+      "trade_epoch": 1796594588,
+      "pool_address": "ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze",
+      "pool_dex": "zerofi",
+      "kind": "sell",
+      "from_token_address": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "to_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "from_token_amount": 24.419777,
+      "to_token_amount": 20046.9758844652,
+      "target_token": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "target_symbol": "ZEC",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 20058.3659,
+      "fill_price_usd": 821.39840428,
+      "ref_price_usd": 823.66473842,
+      "pool_slippage_bps": 27.52,
+      "cross_pool_leak_bps": -25.31,
+      "hidden_cost_bps": 27.52,
+      "hidden_cost_usd": 55.2006,
+      "pool_reserve_usd": 273510.98,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+27.52 bps vs second open).",
+      "benchmark_meta": {
+        "ref_price_usd": 823.664738420591,
+        "candle_ts": 1796594588,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "decimals": 8,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 39.61,
+        "gt_verified": true,
+        "top_10_holder_pct": 35.21,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE",
+          "LOW_GT_SCORE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:03:08-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G"
+      },
+      "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0029_pool_details",
+        "cg_0030_pool_trades",
+        "cg_0031_pool_ohlcv_second",
+        "cg_0032_pool_ohlcv_minute",
+        "cg_0033_token_ohlcv_minute",
+        "cg_0034_token_info",
+        "cg_0035_token_top_holders"
+      ]
+    },
+    {
+      "trade_id": "solana_478343165_5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G_59_1796594675",
+      "tx_hash": "5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "block_number": 478343165,
+      "block_timestamp": "2026-12-06T22:03:08Z",
+      "trade_epoch": 1796594588,
+      "pool_address": "DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA",
+      "pool_dex": "byreal",
+      "kind": "buy",
+      "from_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 127.185573,
+      "to_token_amount": 2.014762614,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 127.4507,
+      "fill_price_usd": 63.25840758,
+      "ref_price_usd": 63.04746889,
+      "pool_slippage_bps": 33.46,
+      "cross_pool_leak_bps": 3.54,
+      "hidden_cost_bps": 33.46,
+      "hidden_cost_usd": 0.4264,
+      "pool_reserve_usd": 200837.28,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+33.46 bps vs second open).",
+      "benchmark_meta": {
+        "ref_price_usd": 63.04746889379836,
+        "candle_ts": 1796594588,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:03:08-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G"
+      },
+      "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0028_token_ohlcv_minute",
+        "cg_0036_pool_details",
+        "cg_0037_pool_trades",
+        "cg_0038_pool_ohlcv_second",
+        "cg_0039_pool_ohlcv_minute"
+      ]
+    },
+    {
+      "trade_id": "solana_478343165_5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G_53_1796594675",
+      "tx_hash": "5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "block_number": 478343165,
+      "block_timestamp": "2026-12-06T22:03:08Z",
+      "trade_epoch": 1796594588,
+      "pool_address": "8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa",
+      "pool_dex": "humidifi",
+      "kind": "sell",
+      "from_token_address": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "to_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "from_token_amount": 6.40022307,
+      "to_token_amount": 5201.412001,
+      "target_token": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "target_symbol": "ZEC",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 5211.4625,
+      "fill_price_usd": 814.26263214,
+      "ref_price_usd": 822.45069489,
+      "pool_slippage_bps": 99.56,
+      "cross_pool_leak_bps": 61.79,
+      "hidden_cost_bps": 99.56,
+      "hidden_cost_usd": 51.8853,
+      "pool_reserve_usd": 52260.75,
+      "verdict": "THIN-BOOK",
+      "reason": "Adverse impact of +99.56 bps driven by thin pool reserves ($52,261).",
+      "benchmark_meta": {
+        "ref_price_usd": 822.450694893903,
+        "candle_ts": 1796594588,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "ZEC",
+        "name": "Zcash",
+        "decimals": 8,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 39.61,
+        "gt_verified": true,
+        "top_10_holder_pct": 35.21,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE",
+          "LOW_GT_SCORE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-06T17:03:08-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": true,
+        "slot": 478343165,
+        "block_time": 1796594588,
+        "tx_status": "ok",
+        "fee_lamports": 16563,
+        "fee_sol": 1.6563e-05,
+        "base_fee_lamports": 5000,
+        "priority_fee_lamports": 11563,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G"
+      },
+      "solscan_url": "https://solscan.io/tx/5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0033_token_ohlcv_minute",
+        "cg_0034_token_info",
+        "cg_0035_token_top_holders",
+        "cg_0040_pool_details",
+        "cg_0041_pool_trades",
+        "cg_0042_pool_ohlcv_second",
+        "cg_0043_pool_ohlcv_minute",
+        "rpc_0002_getTransaction"
+      ]
+    },
+    {
+      "trade_id": "solana_477946838_3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN_50999211_1796510009",
+      "tx_hash": "3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN",
+      "block_number": 477946838,
+      "block_timestamp": "2026-12-05T22:33:12Z",
+      "trade_epoch": 1796509992,
+      "pool_address": "Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u",
+      "pool_dex": "zerofi",
+      "kind": "buy",
+      "from_token_address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 24169.0944521757,
+      "to_token_amount": 407.328858,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_usd": 24183.3768,
+      "fill_price_usd": 59.37064433,
+      "ref_price_usd": 59.33586376,
+      "pool_slippage_bps": 5.86,
+      "cross_pool_leak_bps": null,
+      "hidden_cost_bps": 5.86,
+      "hidden_cost_usd": 14.1715,
+      "pool_reserve_usd": 132599.38,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+5.86 bps vs second open).",
+      "benchmark_meta": {
+        "ref_price_usd": 59.33586376026219,
+        "candle_ts": 1796509992,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-05T17:33:12-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN"
+      },
+      "solscan_url": "https://solscan.io/tx/3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0011_pool_details",
+        "cg_0012_pool_trades",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0044_pool_ohlcv_second",
+        "cg_0045_pool_ohlcv_minute",
+        "cg_0046_token_ohlcv_minute"
+      ]
+    },
+    {
+      "trade_id": "solana_477946838_3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN_511_1796510062",
+      "tx_hash": "3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN",
+      "block_number": 477946838,
+      "block_timestamp": "2026-12-05T22:33:12Z",
+      "trade_epoch": 1796509992,
+      "pool_address": "AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9",
+      "pool_dex": "meteora",
+      "kind": "buy",
+      "from_token_address": "So11111111111111111111111111111111111111112",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 0.524461019,
+      "to_token_amount": 0.502149592,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "volume_usd": 29.8466,
+      "fill_price_usd": 59.4376375,
+      "ref_price_usd": 59.41459577,
+      "pool_slippage_bps": 3.88,
+      "cross_pool_leak_bps": null,
+      "hidden_cost_bps": 3.88,
+      "hidden_cost_usd": 0.0116,
+      "pool_reserve_usd": 34280.95,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+3.88 bps vs second open).",
+      "benchmark_meta": {
+        "ref_price_usd": 59.41459576955816,
+        "candle_ts": 1796509992,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-05T17:33:12-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN"
+      },
+      "solscan_url": "https://solscan.io/tx/3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0046_token_ohlcv_minute",
+        "cg_0047_pool_details",
+        "cg_0048_pool_trades",
+        "cg_0049_pool_ohlcv_second",
+        "cg_0050_pool_ohlcv_minute"
+      ]
+    },
+    {
+      "trade_id": "solana_477946838_3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN_56_1796510061",
+      "tx_hash": "3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN",
+      "block_number": 477946838,
+      "block_timestamp": "2026-12-05T22:33:12Z",
+      "trade_epoch": 1796509992,
+      "pool_address": "6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+      "pool_dex": "meteora",
+      "kind": "buy",
+      "from_token_address": "So11111111111111111111111111111111111111112",
+      "to_token_address": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "from_token_amount": 14.104624323,
+      "to_token_amount": 13.502334516,
+      "target_token": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "target_symbol": "HYPE",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "volume_usd": 802.681,
+      "fill_price_usd": 59.44756885,
+      "ref_price_usd": 59.48686522,
+      "pool_slippage_bps": -6.61,
+      "cross_pool_leak_bps": null,
+      "hidden_cost_bps": -6.61,
+      "hidden_cost_usd": 0.0,
+      "pool_reserve_usd": 417491.09,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (-6.61 bps vs second open).",
+      "benchmark_meta": {
+        "ref_price_usd": 59.486865224486614,
+        "candle_ts": 1796509992,
+        "resolution": "second",
+        "price_field": "open",
+        "gap_sec": 0,
+        "benchmark_scope": "execution_pool"
+      },
+      "sandwich_proof": {
+        "detected": false,
+        "attacker_address": null,
+        "frontrun_tx": null,
+        "backrun_tx": null,
+        "slot_span": null
+      },
+      "token_risk": {
+        "symbol": "HYPE",
+        "name": "HYPE",
+        "decimals": 9,
+        "mint_authority": "yes",
+        "freeze_authority": "no",
+        "gt_score": 87.01,
+        "gt_verified": true,
+        "top_10_holder_pct": 23.51,
+        "categories": [],
+        "flags": [
+          "MINT_AUTHORITY_ACTIVE"
+        ]
+      },
+      "rwa_info": {
+        "is_rwa": false,
+        "rwa_provider": null,
+        "asset_class": "crypto"
+      },
+      "us_session": {
+        "session": "WEEKEND",
+        "eastern_time_iso": "2026-12-05T17:33:12-05:00",
+        "tz_abbr": "EST"
+      },
+      "rpc_proof": {
+        "rpc_verified": false,
+        "slot": null,
+        "block_time": null,
+        "tx_status": "unverified",
+        "fee_lamports": null,
+        "fee_sol": null,
+        "base_fee_lamports": null,
+        "priority_fee_lamports": null,
+        "jito_tip_lamports": 0,
+        "jito_tip_account": null,
+        "solscan_url": "https://solscan.io/tx/3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN"
+      },
+      "solscan_url": "https://solscan.io/tx/3vye4JGttUr9UYV3idPjNrsE7LqSMja9HckmAAqoiRA4ZFBEdxMvVELPaHWSUKhPknPrANiWiSMrzmYrHMng8CDN",
+      "receipt_ids": [
+        "cg_0001_wallet_trades",
+        "cg_0016_token_info",
+        "cg_0017_token_top_holders",
+        "cg_0022_pool_details",
+        "cg_0023_pool_trades",
+        "cg_0046_token_ohlcv_minute",
+        "cg_0051_pool_ohlcv_second",
+        "cg_0052_pool_ohlcv_minute"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "receipt_id": "cg_0001_wallet_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/wallets/48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:19:52Z",
+      "elapsed_ms": 913.48,
+      "sha256": "fb5f8925a0aac2b367430a404bece92e514c8d69cff5f5ca465d0c56740974f1",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/wallets/48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0002_wallet_balances",
+      "source": "coingecko",
+      "endpoint": "/onchain/wallets/48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp/balances",
+      "params": {
+        "networks": "solana"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:19:53Z",
+      "elapsed_ms": 1369.34,
+      "sha256": "d067de0e812d7f5b7850d301d15e81ecce0e9ebb94bb831e5f6156395d40cbdb",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/wallets/48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp/balances?networks=solana\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0003_wallet_pnl",
+      "source": "coingecko",
+      "endpoint": "/onchain/wallets/48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp/pnl",
+      "params": {
+        "networks": "solana"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:19:54Z",
+      "elapsed_ms": 1093.28,
+      "sha256": "673a4bac9e1d30d70c1a471d458c281216400b9da8f2e67ff0e8edbb0364dbc0",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/wallets/48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp/pnl?networks=solana\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0004_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:19:55Z",
+      "elapsed_ms": 714.56,
+      "sha256": "eb341574b40768f2392a4d60d42ca2a3d793511790382ce004d60a68925803be",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0005_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:19:57Z",
+      "elapsed_ms": 1801.09,
+      "sha256": "fdd898cbd34b2c68b7ecb179096fe7d71cadbb8aad9297c1e5cba715f6963eed",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0006_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594994"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:19:59Z",
+      "elapsed_ms": 896.08,
+      "sha256": "4b2ba34afe075e4400dde390e18da136cacc15155e0051effcf9cdfead20b998",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594994\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0007_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796595144"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:00Z",
+      "elapsed_ms": 822.55,
+      "sha256": "7f248651a578f5511e50baf187202953d1978479a6d951571512cd10bcec35b3",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796595144\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0008_token_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "30",
+        "before_timestamp": "1796595144"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:00Z",
+      "elapsed_ms": 666.38,
+      "sha256": "21fa367b6cf512ba053484b97f40ccd377378fa834268be28151e7df3cc9fd54",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/ohlcv/minute?aggregate=1&limit=30&before_timestamp=1796595144\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0009_token_info",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:02Z",
+      "elapsed_ms": 875.06,
+      "sha256": "a2f5665f5871a5ab0cc0d62ebda3cecc139d6e4205ddffb973e5a9423a65aa5a",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0010_token_top_holders",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:02Z",
+      "elapsed_ms": 720.88,
+      "sha256": "18fd4a41c3b4b9b8201860b11d0cc244aeb3d034877902d262be422b6f61e54f",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0011_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:04Z",
+      "elapsed_ms": 810.65,
+      "sha256": "0eeede106ce4a1f953bf44acc58811a2a7743566e3c376ae6b08e9677e3b541b",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0012_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:05Z",
+      "elapsed_ms": 1479.06,
+      "sha256": "8c327182f5533262e5826f56b16200a20e58657e36d90e1517bbe43b0f3673fb",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0013_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594810"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:06Z",
+      "elapsed_ms": 715.4,
+      "sha256": "bd36c2a727a7cd4980a99fa058ba00ea29753bd240118b41ebdd515aa7549eab",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594810\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0014_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594960"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:07Z",
+      "elapsed_ms": 820.51,
+      "sha256": "de66ffa64bed06eb19f4a1ca063e4f94378731bdf61e945b8cbbcc2483050400",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594960\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0015_token_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "30",
+        "before_timestamp": "1796594960"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:08Z",
+      "elapsed_ms": 720.68,
+      "sha256": "a7c4659216a4aef944fae63be461001531df73b5a54f0bd62effa1338622342b",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/ohlcv/minute?aggregate=1&limit=30&before_timestamp=1796594960\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0016_token_info",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/info",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:09Z",
+      "elapsed_ms": 609.57,
+      "sha256": "0e8a68c2d64cb008bcb6b843ecc26be578657036736cb4f93fe7c69969557348",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/info\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0017_token_top_holders",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/top_holders",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:10Z",
+      "elapsed_ms": 606.76,
+      "sha256": "5c7d6ac5aae32aae1914bc23f9ea1b1177af25270d1ab1e76254b3baebbba7f1",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/top_holders\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0018_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:11Z",
+      "elapsed_ms": 777.4,
+      "sha256": "5f6a1e0a615e9242dedca69cb5052c327916855b2c613a079327b7e3ae319daf",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0019_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:13Z",
+      "elapsed_ms": 1567.33,
+      "sha256": "450153e93568e0c32d01f0284bd4056a97457ffb69d8be0ad9c0182b87b33690",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0020_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594810"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:14Z",
+      "elapsed_ms": 1157.04,
+      "sha256": "0258b59b018d3fbe4958990c4fb7d61db7a37d40f53b23b878fb8d65c26f6432",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594810\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0021_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594960"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:15Z",
+      "elapsed_ms": 755.77,
+      "sha256": "4736c674a2fdbcbb9c6721dbc2466fe949c121c91a12d58e91cad74d1116f107",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/CZkNKEwyeVJS2vHriYE3pG8CxRPL34PccTG88T6s5oAk/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594960\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0022_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:16Z",
+      "elapsed_ms": 815.66,
+      "sha256": "93f1233e29e5704bfd10f4108e41c6d948f3a1290d7b79987b73ab05cf01800d",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0023_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:18Z",
+      "elapsed_ms": 1589.52,
+      "sha256": "24803c0938131e454c454fc9ffdc7119d3d45d4401669f542f3bdf6a286b6cc6",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0024_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594810"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:19Z",
+      "elapsed_ms": 1013.0,
+      "sha256": "52c946c149bf75769b195f636ac05695ddeeaf499d5bb5be06ae579146007196",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594810\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0025_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594960"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:20Z",
+      "elapsed_ms": 820.8,
+      "sha256": "13cb4379f32d7ee41bb890482c5d9e48c34234776def718382616caa8472eecc",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594960\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0026_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594618"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:21Z",
+      "elapsed_ms": 782.42,
+      "sha256": "acc3ee5f4a1a1f40c4e1fe506e317159ede9109168cc63773cb016e5ab0008c2",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594618\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0027_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594768"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:22Z",
+      "elapsed_ms": 742.76,
+      "sha256": "d5e42fd2e4c3abec1008c46a10b72e9138715b10d9d2e5fe26a2a6b3ef57687d",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594768\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0028_token_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "30",
+        "before_timestamp": "1796594768"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:23Z",
+      "elapsed_ms": 830.26,
+      "sha256": "c18be9ca5ff71ece4ce2c2e473ac2c7ab9213d080700d08f9088784eb7ce051d",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/ohlcv/minute?aggregate=1&limit=30&before_timestamp=1796594768\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0029_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:24Z",
+      "elapsed_ms": 712.11,
+      "sha256": "a05aceed104f2adb466077ef805824acad195dd69328aa6edba6e23372e7738f",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0030_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:27Z",
+      "elapsed_ms": 3076.41,
+      "sha256": "e0d08ebe6e2ca225c2907cfb38d6d9ef22ae885b1e10e06f396c2287a7cb48a2",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0031_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594618"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:28Z",
+      "elapsed_ms": 1067.85,
+      "sha256": "2259798dab9832e01189a68c08af70be2c9ae250433c8f3a1c0f2605ce1affc3",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594618\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0032_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594768"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:30Z",
+      "elapsed_ms": 821.48,
+      "sha256": "787ecc6a0986f2c99216b1d816b40f0ffa9d7f4d8a143445188c98d013888eeb",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/ApoSSiAFFxLYtRoDxCQsm8aagxeaqDARSG3F8ksNneze/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594768\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0033_token_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "30",
+        "before_timestamp": "1796594768"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:31Z",
+      "elapsed_ms": 822.45,
+      "sha256": "d13f959483aaecb7a709d046b6f2b0a68b8613ae65c197ba916d3774c24a7f0d",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS/ohlcv/minute?aggregate=1&limit=30&before_timestamp=1796594768\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0034_token_info",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS/info",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:32Z",
+      "elapsed_ms": 823.41,
+      "sha256": "c126aa90a6a3e0e34622db4333f29987463a7e1d3aea308d8b880911756defcc",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS/info\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0035_token_top_holders",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS/top_holders",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:32Z",
+      "elapsed_ms": 718.42,
+      "sha256": "c779470a92b340c1d7383dcfd82be99a2f01db83e762edeed546324c5bca0a60",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS/top_holders\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0036_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:34Z",
+      "elapsed_ms": 816.88,
+      "sha256": "d8b5541eb168d6febb8cc8cd06ce5a3174f8b61d8368920d5999caa9ae6740ae",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0037_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:36Z",
+      "elapsed_ms": 1744.95,
+      "sha256": "613df8985e0bc859053456f4ff3bd47e2749ba598b09a1fe3f274a6b8e278dcc",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0038_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594618"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:37Z",
+      "elapsed_ms": 1019.92,
+      "sha256": "a35cd6fb08215d7fb02925682c64c49a08661bee9e51f244f69cdcf5c1deec84",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594618\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0039_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594768"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:38Z",
+      "elapsed_ms": 756.77,
+      "sha256": "6152656c72df3331cd80355b1981341467624b3dbc9def3fe11e12faa8a7fc8e",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DF5SshvX3XTKcvJNxi384FYvfeog7ih9kb89hGbaQBpA/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594768\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0040_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:39Z",
+      "elapsed_ms": 720.17,
+      "sha256": "0c42e231178f4e245a588d34cf4450df9b43f00b771a6b30e1bc922eeac92190",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0041_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:41Z",
+      "elapsed_ms": 2256.28,
+      "sha256": "68fd467c8fed323f94a555f7c9bd20de3b53372eb33c0deea837fd724f46f8d5",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0042_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594618"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:42Z",
+      "elapsed_ms": 1069.13,
+      "sha256": "c15b200bd0d0e8ad03a230b91bb6264b886c3d5173afc4dfeebd00590dec798f",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796594618\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0043_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796594768"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:43Z",
+      "elapsed_ms": 827.23,
+      "sha256": "c30c0f9ddb7800f097b5ea762fe325d0fdccdf3780ddaeab583fdade14895cc6",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796594768\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0044_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796510022"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:45Z",
+      "elapsed_ms": 944.87,
+      "sha256": "8d7aa10f0b4756fb618f35eb7087b78fbadc8ee102754108654667ebb50f8afc",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796510022\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0045_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796510172"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:45Z",
+      "elapsed_ms": 684.99,
+      "sha256": "5b6226fe2b96a85cd9f6735b74143875013b475758a234da653be5660a442edf",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/Gz5jYGoQoLEZrBwLoES9e3dzcXVATBEZ8xPvhTYq9d7u/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796510172\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0046_token_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "30",
+        "before_timestamp": "1796510172"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:47Z",
+      "elapsed_ms": 819.5,
+      "sha256": "1ce9bf5b233825c9a2fdf0629eb7fc28a717dadee1e91cdec4eabfd303bbcf72",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g/ohlcv/minute?aggregate=1&limit=30&before_timestamp=1796510172\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0047_pool_details",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:48Z",
+      "elapsed_ms": 819.74,
+      "sha256": "0ee8b921dfc2067934075fa0415f42f0d6d8fe25b8fc3338feaf833af6015ae8",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0048_pool_trades",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9/trades",
+      "params": {},
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:50Z",
+      "elapsed_ms": 1807.39,
+      "sha256": "c641e44c14d6ac4d6111f30d19600d6950cfee8331b9576149246089b685286a",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9/trades\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0049_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796510022"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:51Z",
+      "elapsed_ms": 784.54,
+      "sha256": "977decb6a131eaa926629f5119bc2f2fc5c287f766b6dafbcd38161e50ceb2d4",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796510022\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0050_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796510172"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:52Z",
+      "elapsed_ms": 827.3,
+      "sha256": "44e5b951d1e123479cfd76336d8d9fd4fa7d0530f1518fa5fa1a51cba79b131c",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/AWzk69Me1QLZenMDJMBiNsJyK9SA4ZV4vd7Tvz2BSnz9/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796510172\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0051_pool_ohlcv_second",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/second",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796510022"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:53Z",
+      "elapsed_ms": 1017.29,
+      "sha256": "fcd2db23440024da0cd455ee9d605956ae5c95497407d6fff6c2a2fd54471fe1",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/second?aggregate=1&limit=60&before_timestamp=1796510022\"",
+      "error": null
+    },
+    {
+      "receipt_id": "cg_0052_pool_ohlcv_minute",
+      "source": "coingecko",
+      "endpoint": "/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/minute",
+      "params": {
+        "aggregate": "1",
+        "limit": "60",
+        "before_timestamp": "1796510172"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:54Z",
+      "elapsed_ms": 778.32,
+      "sha256": "e75a2ea1ffce7a6cfd33b3afcea0d9f65f6249780b168315929a0678b5ba6ee0",
+      "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8/ohlcv/minute?aggregate=1&limit=60&before_timestamp=1796510172\"",
+      "error": null
+    },
+    {
+      "receipt_id": "rpc_0001_getTransaction",
+      "source": "solana_rpc",
+      "endpoint": "getTransaction",
+      "params": {
+        "signature": "4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:55Z",
+      "elapsed_ms": 701.63,
+      "sha256": "487401bc4f1351f9805b9b4f7766bd750c526821fb57a63c96a2a2dc55f9c16c",
+      "curl": "curl -sS -X POST -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getTransaction\",\"params\":[\"4q1CmiNnEiit8CcKtoJuY8PGEkWrRNgXm6tGfWfKdwESWmwUpPQYBrADPpHZZyvUaLomEeQj9By3uXcgAeFftKp4\",{\"encoding\":\"jsonParsed\",\"maxSupportedTransactionVersion\":0,\"commitment\":\"confirmed\"}]}' \"https://api.mainnet-beta.solana.com\"",
+      "error": null
+    },
+    {
+      "receipt_id": "rpc_0002_getTransaction",
+      "source": "solana_rpc",
+      "endpoint": "getTransaction",
+      "params": {
+        "signature": "5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:56Z",
+      "elapsed_ms": 710.74,
+      "sha256": "5e2792e40d99e35bb49ceb05e55cf1cb156ecafa204e58a5b40c366cef74ef8a",
+      "curl": "curl -sS -X POST -H \"Content-Type: application/json\" -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"getTransaction\",\"params\":[\"5YTLeAscRVreLPDnKvsj9DeuD8fxA2AVf2CgARR58frbEXhYpbipXsrMggg1rM6Q6af7agmLMV4J2zxQwbEUej1G\",{\"encoding\":\"jsonParsed\",\"maxSupportedTransactionVersion\":0,\"commitment\":\"confirmed\"}]}' \"https://api.mainnet-beta.solana.com\"",
+      "error": null
+    },
+    {
+      "receipt_id": "jup_0001_single",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+      "params": {
+        "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputMint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+        "amount": "18179850843",
+        "slippageBps": "50"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:56Z",
+      "elapsed_ms": 425.05,
+      "sha256": "0cc5821a1d77d4ddcfde41be8fb2e19158dddefd540125cfe3439149c3b3f623",
+      "curl": "curl -sS \"https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g&amount=18179850843&slippageBps=50\"",
+      "error": null
+    },
+    {
+      "receipt_id": "jup_0002_split",
+      "source": "jupiter",
+      "endpoint": "https://lite-api.jup.ag/swap/v1/quote",
+      "params": {
+        "inputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "outputMint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+        "amount": "4544962710",
+        "slippageBps": "50"
+      },
+      "status_code": 200,
+      "fetched_at": "2026-12-06T22:20:57Z",
+      "elapsed_ms": 311.91,
+      "sha256": "5b00ecf78828216d3131416d3d47b0e2ada133ad2d744d644493a1d231fa2b46",
+      "curl": "curl -sS \"https://lite-api.jup.ag/swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g&amount=4544962710&slippageBps=50\"",
+      "error": null
+    }
+  ]
+}

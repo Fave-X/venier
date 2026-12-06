@@ -1,0 +1,287 @@
+{
+  "generated_at": "2026-12-06T22:12:34Z",
+  "selected": {
+    "meme-longtail": "48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp",
+    "xstocks-rwa": "52Xv94zeTfMhnv9Ns88bWkhpYQdDpKinmJkQYZwkBaiR",
+    "tight-router": "DAqCpTpQN1JNCDYLXWir28q1J2eXSufiNNADsSnUQTBZ"
+  },
+  "candidates": {
+    "meme-longtail": [
+      {
+        "wallet": "48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp",
+        "trade_count": 11,
+        "total_volume_usd": 100936.47,
+        "median_volume_usd": 3928.24,
+        "unique_pools": 8,
+        "venues": {
+          "humidifi": 2,
+          "zerofi": 4,
+          "raydium-clmm": 1,
+          "meteora": 3,
+          "byreal": 1
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "Fgnqbp1ZqbiNTMQMapxC1deYU1zpDRGfXPwRAAmbSCZu",
+        "trade_count": 25,
+        "total_volume_usd": 49272.14,
+        "median_volume_usd": 1484.88,
+        "unique_pools": 7,
+        "venues": {
+          "humidifi": 14,
+          "orca": 8,
+          "meteora": 3
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "FDYyAvtqbwUsCweJTQ2L2fUfmG6utbXUiedBPBKBywcL",
+        "trade_count": 25,
+        "total_volume_usd": 5057.26,
+        "median_volume_usd": 100.15,
+        "unique_pools": 17,
+        "venues": {
+          "orca": 10,
+          "meteora": 6,
+          "byreal": 1,
+          "meteora-dlmm-pro": 1,
+          "humidifi": 6,
+          "zerofi": 1
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "9NnmuQfYF6w7EHHdpBvJjHgBbwWPGp1b9kbZpd5DmThh",
+        "trade_count": 25,
+        "total_volume_usd": 2507.2,
+        "median_volume_usd": 81.7,
+        "unique_pools": 16,
+        "venues": {
+          "raydium-clmm": 3,
+          "meteora": 8,
+          "meteora-dlmm-pro": 10,
+          "zerofi": 1,
+          "pancakeswap-v3-solana": 1,
+          "orca": 2
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "4XBqViD1XYF1qHrErrsXBzDrCapvP9fEFX4LPjXZi9YU",
+        "trade_count": 25,
+        "total_volume_usd": 3364.42,
+        "median_volume_usd": 41.56,
+        "unique_pools": 21,
+        "venues": {
+          "orca": 6,
+          "meteora-dlmm-pro": 8,
+          "pumpswap": 2,
+          "meteora": 8,
+          "humidifi": 1
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "CQwT1byuHgjKnL6vzmuNaAywKfDBVxDmFVgsQDBWxcWt",
+        "trade_count": 25,
+        "total_volume_usd": 20675.6,
+        "median_volume_usd": 5.01,
+        "unique_pools": 14,
+        "venues": {
+          "meteora": 4,
+          "pumpswap": 1,
+          "raydium-clmm": 6,
+          "orca": 5,
+          "humidifi": 9
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      }
+    ],
+    "xstocks-rwa": [
+      {
+        "wallet": "52Xv94zeTfMhnv9Ns88bWkhpYQdDpKinmJkQYZwkBaiR",
+        "trade_count": 25,
+        "total_volume_usd": 2535.07,
+        "median_volume_usd": 99.92,
+        "unique_pools": 14,
+        "venues": {
+          "byreal": 1,
+          "meteora": 11,
+          "orca": 3,
+          "raydium-clmm": 7,
+          "zerofi": 2,
+          "pancakeswap-v3-solana": 1
+        },
+        "rwa_trade_count": 15,
+        "rwa_sessions": [
+          "WEEKEND"
+        ]
+      },
+      {
+        "wallet": "8StkTM9BXnsWwWcbihCL8pUn9xBePvjQfXHqTkNjuyGD",
+        "trade_count": 25,
+        "total_volume_usd": 9618.05,
+        "median_volume_usd": 319.46,
+        "unique_pools": 10,
+        "venues": {
+          "meteora": 8,
+          "orca": 13,
+          "byreal": 1,
+          "raydium-clmm": 2,
+          "raydium": 1
+        },
+        "rwa_trade_count": 2,
+        "rwa_sessions": [
+          "WEEKEND"
+        ]
+      },
+      {
+        "wallet": "Hasda78TSaT9bjiPxDBvP4GpohFpP3TDTaJEcCYK5kyN",
+        "trade_count": 25,
+        "total_volume_usd": 3029.23,
+        "median_volume_usd": 97.13,
+        "unique_pools": 9,
+        "venues": {
+          "orca": 12,
+          "raydium-clmm": 6,
+          "meteora": 6,
+          "byreal": 1
+        },
+        "rwa_trade_count": 1,
+        "rwa_sessions": [
+          "WEEKEND"
+        ]
+      }
+    ],
+    "tight-router": [
+      {
+        "wallet": "DAqCpTpQN1JNCDYLXWir28q1J2eXSufiNNADsSnUQTBZ",
+        "trade_count": 25,
+        "total_volume_usd": 1441.93,
+        "median_volume_usd": 27.82,
+        "unique_pools": 16,
+        "venues": {
+          "raydium": 2,
+          "meteora": 10,
+          "zerofi": 4,
+          "pumpswap": 4,
+          "raydium-clmm": 2,
+          "hadron": 1,
+          "orca": 2
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "2hqfsrw4QSad7zYrSguRPosKRTusUfYaC7FJstKsNJmE",
+        "trade_count": 25,
+        "total_volume_usd": 1187.54,
+        "median_volume_usd": 60.32,
+        "unique_pools": 9,
+        "venues": {
+          "pumpswap": 12,
+          "raydium-clmm": 2,
+          "orca": 3,
+          "meteora": 8
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "FHpcNSe6tb2n15bAdq4BkeYWGyZKFD7yLYrH92ng7wCT",
+        "trade_count": 25,
+        "total_volume_usd": 1165.07,
+        "median_volume_usd": 7.11,
+        "unique_pools": 18,
+        "venues": {
+          "pumpswap": 10,
+          "orca": 7,
+          "meteora-dlmm-pro": 1,
+          "pancakeswap-v3-solana": 1,
+          "raydium-clmm": 4,
+          "pump-fun": 1,
+          "byreal": 1
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      },
+      {
+        "wallet": "HpUpUuYxJquiUqdAKPBtkt6ihyQc86EFR7TqGu1tRhKY",
+        "trade_count": 25,
+        "total_volume_usd": 119.74,
+        "median_volume_usd": 5.0,
+        "unique_pools": 7,
+        "venues": {
+          "orca": 9,
+          "pumpswap": 14,
+          "meteora": 2
+        },
+        "rwa_trade_count": 0,
+        "rwa_sessions": []
+      }
+    ]
+  },
+  "discovered_rwa_pools": [
+    {
+      "pool_address": "49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6",
+      "name": "NVDAx / USDC",
+      "dex": "raydium-clmm",
+      "base_token": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_h24_usd": 2394143.06082038,
+      "reserve_in_usd": 2355248.4502
+    },
+    {
+      "pool_address": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+      "name": "CRCLx / USDC",
+      "dex": "raydium-clmm",
+      "base_token": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_h24_usd": 2377502.29011235,
+      "reserve_in_usd": 2161366.0146
+    },
+    {
+      "pool_address": "GMjGLWzvK75LPetrgAmdeXnvxc4fUuQPwJxeQqTDU1aG",
+      "name": "QQQx / USDC",
+      "dex": "raydium-clmm",
+      "base_token": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_h24_usd": 2040904.86875101,
+      "reserve_in_usd": 2322581.9075
+    },
+    {
+      "pool_address": "2ngTuP7xA581dqX9uJkGRqxmKuehY3k4SDfPebeoRG2J",
+      "name": "MSTRx / SOL",
+      "dex": "raydium-clmm",
+      "base_token": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+      "quote_token": "So11111111111111111111111111111111111111112",
+      "volume_h24_usd": 1868653.05586031,
+      "reserve_in_usd": 528362.3716
+    },
+    {
+      "pool_address": "4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw",
+      "name": "SPYx / USDC",
+      "dex": "raydium-clmm",
+      "base_token": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_h24_usd": 1625553.46331746,
+      "reserve_in_usd": 240072.3105
+    },
+    {
+      "pool_address": "8Xx3VeN92DsZksHs2nXMiJUcR5JBofqmbXqacoeUTj2g",
+      "name": "NVDAx / USDC",
+      "dex": "meteora",
+      "base_token": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "volume_h24_usd": 923521.145069031,
+      "reserve_in_usd": 61791.5956
+    }
+  ]
+}
