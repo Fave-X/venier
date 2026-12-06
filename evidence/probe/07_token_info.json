@@ -1,0 +1,280 @@
+{
+  "receipt": {
+    "probe_id": "07_token_info",
+    "probed_at": "2026-12-03T22:27:15Z",
+    "endpoint": "/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info",
+    "params": {},
+    "status_code": 200,
+    "elapsed_ms": 842.92,
+    "sha256": "19c8329738df0086e5d4458d63dee5422ea8ad312518d2fe8f97dca33a49293f",
+    "curl": "curl -sS -H \"x-cg-pro-api-key: $COINGECKO_API_KEY\" \"https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/info\"",
+    "error": null
+  },
+  "timestamp_range": {
+    "count": 0,
+    "earliest": null,
+    "latest": null,
+    "span_seconds": null
+  },
+  "findings": {
+    "mint_authority": "yes",
+    "freeze_authority": "yes",
+    "gt_score": 79.22077922077922,
+    "is_honeypot": "unknown",
+    "holders": {
+      "count": 9648175,
+      "distribution_percentage": {
+        "top_10": "35.7695",
+        "11_20": "4.4592",
+        "21_40": "5.5731",
+        "rest": "54.1982"
+      },
+      "last_updated": "2026-12-03T22:10:47Z"
+    },
+    "attribute_keys": [
+      "address",
+      "banner_image_url",
+      "categories",
+      "coingecko_coin_id",
+      "decimals",
+      "description",
+      "developer_address",
+      "developer_holding_percentage",
+      "discord_url",
+      "farcaster_url",
+      "freeze_authority",
+      "gt_category_ids",
+      "gt_score",
+      "gt_score_details",
+      "gt_verified",
+      "holders",
+      "image",
+      "image_url",
+      "is_honeypot",
+      "is_nsfw",
+      "mint_authority",
+      "name",
+      "symbol",
+      "telegram_handle",
+      "twitter_handle",
+      "websites",
+      "zora_url"
+    ]
+  },
+  "schema_summary": {
+    "type": "object",
+    "key_count": 1,
+    "fields": {
+      "data": {
+        "type": "object",
+        "key_count": 3,
+        "fields": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "key_count": 27,
+            "fields": {
+              "address": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "symbol": {
+                "type": "string"
+              },
+              "decimals": {
+                "type": "number"
+              },
+              "image_url": {
+                "type": "string"
+              },
+              "image": {
+                "type": "object",
+                "key_count": 3,
+                "fields": {
+                  "thumb": {
+                    "type": "string"
+                  },
+                  "small": {
+                    "type": "string"
+                  },
+                  "large": {
+                    "type": "string"
+                  }
+                }
+              },
+              "banner_image_url": {
+                "type": "null"
+              },
+              "coingecko_coin_id": {
+                "type": "string"
+              },
+              "websites": {
+                "type": "array",
+                "length": 1,
+                "item_types": [
+                  "str"
+                ]
+              },
+              "discord_url": {
+                "type": "string"
+              },
+              "farcaster_url": {
+                "type": "null"
+              },
+              "zora_url": {
+                "type": "null"
+              },
+              "telegram_handle": {
+                "type": "null"
+              },
+              "twitter_handle": {
+                "type": "null"
+              },
+              "description": {
+                "type": "string"
+              },
+              "gt_score": {
+                "type": "number"
+              },
+              "gt_score_details": {
+                "type": "object",
+                "key_count": 5,
+                "fields": {
+                  "pool": {
+                    "type": "number"
+                  },
+                  "transaction": {
+                    "type": "number"
+                  },
+                  "creation": {
+                    "type": "number"
+                  },
+                  "info": {
+                    "type": "number"
+                  },
+                  "holders": {
+                    "type": "number"
+                  }
+                }
+              },
+              "gt_verified": {
+                "type": "boolean"
+              },
+              "categories": {
+                "type": "array",
+                "length": 0
+              },
+              "gt_category_ids": {
+                "type": "array",
+                "length": 0
+              },
+              "holders": {
+                "type": "object",
+                "key_count": 3,
+                "fields": {
+                  "count": {
+                    "type": "number"
+                  },
+                  "distribution_percentage": {
+                    "type": "object",
+                    "keys": [
+                      "top_10",
+                      "11_20",
+                      "21_40",
+                      "rest"
+                    ],
+                    "truncated": true
+                  },
+                  "last_updated": {
+                    "type": "string"
+                  }
+                }
+              },
+              "mint_authority": {
+                "type": "string"
+              },
+              "freeze_authority": {
+                "type": "string"
+              },
+              "is_honeypot": {
+                "type": "string"
+              },
+              "is_nsfw": {
+                "type": "boolean"
+              },
+              "developer_address": {
+                "type": "null"
+              },
+              "developer_holding_percentage": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "raw_response": {
+    "data": {
+      "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "type": "token",
+      "attributes": {
+        "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+        "image": {
+          "thumb": "https://coin-images.coingecko.com/coins/images/6319/thumb/USDC.png?1769615602",
+          "small": "https://coin-images.coingecko.com/coins/images/6319/small/USDC.png?1769615602",
+          "large": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602"
+        },
+        "banner_image_url": null,
+        "coingecko_coin_id": "usd-coin",
+        "websites": [
+          "https://www.circle.com/en/usdc"
+        ],
+        "discord_url": "https://discord.com/invite/buildoncircle",
+        "farcaster_url": null,
+        "zora_url": null,
+        "telegram_handle": null,
+        "twitter_handle": null,
+        "description": "USDC is a fully collateralized US dollar stablecoin. USDC is the bridge between dollars and trading on cryptocurrency exchanges. The technology behind CENTRE makes it possible to exchange value between people, businesses and financial institutions just like email between mail services and texts between SMS providers. We believe by removing artificial economic borders, we can create a more inclusive global economy.",
+        "gt_score": 79.22077922077922,
+        "gt_score_details": {
+          "pool": 57.143,
+          "transaction": 100.0,
+          "creation": 0.0,
+          "info": 100.0,
+          "holders": 87.5
+        },
+        "gt_verified": true,
+        "categories": [],
+        "gt_category_ids": [],
+        "holders": {
+          "count": 9648175,
+          "distribution_percentage": {
+            "top_10": "35.7695",
+            "11_20": "4.4592",
+            "21_40": "5.5731",
+            "rest": "54.1982"
+          },
+          "last_updated": "2026-12-03T22:10:47Z"
+        },
+        "mint_authority": "yes",
+        "freeze_authority": "yes",
+        "is_honeypot": "unknown",
+        "is_nsfw": false,
+        "developer_address": null,
+        "developer_holding_percentage": null
+      }
+    }
+  }
+}
