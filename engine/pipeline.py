@@ -25,7 +25,7 @@ from engine.solana_rpc import SolanaRpcClient
 ATTRIBUTION_TEXT = "Data by CoinGecko API"
 VERDICT_DISCLAIMER = (
     "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are "
-    "deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields."
+    "deterministic verdicts computed by Venier, not CoinGecko API fields."
 )
 
 KNOWN_DECIMALS = {

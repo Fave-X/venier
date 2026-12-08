@@ -237,7 +237,7 @@ def discover_tight_router(cg: CoinGeckoClient) -> list[dict[str, Any]]:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Discover 3 curated Solana wallet candidates for Execution Autopsy /judge."
+        description="Discover 3 curated Solana wallet candidates for Venier /judge."
     )
     parser.add_argument(
         "--out",

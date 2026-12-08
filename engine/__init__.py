@@ -1,4 +1,4 @@
-"""Execution Autopsy deterministic forensic engine package."""
+"""Venier deterministic forensic engine package."""
 
 from engine.adjudicator import (
     VERDICTS,

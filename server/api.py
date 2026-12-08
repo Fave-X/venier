@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local HTTP proxy server for Execution Autopsy (keeps COINGECKO_API_KEY server-side)."""
+"""Local HTTP proxy server for Venier (keeps COINGECKO_API_KEY server-side)."""
 
 from __future__ import annotations
 
@@ -135,13 +135,13 @@ def create_server(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Execution Autopsy API proxy server.")
+    parser = argparse.ArgumentParser(description="Venier API proxy server.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1).")
     parser.add_argument("--port", type=int, default=8000, help="Bind port (default: 8000).")
     args = parser.parse_args(argv)
 
     srv = create_server(host=args.host, port=args.port)
-    print(f"Execution Autopsy API proxy listening on http://{args.host}:{args.port}")
+    print(f"Venier API proxy listening on http://{args.host}:{args.port}")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

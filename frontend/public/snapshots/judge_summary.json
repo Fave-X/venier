@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "generated_at": "2026-12-06T22:24:02Z",
   "attribution": "Data by CoinGecko API",
-  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields.",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
   "total_wallets": 3,
   "total_receipts": 220,
   "headline_metrics": {

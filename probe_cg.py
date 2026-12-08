@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Day-1 CoinGecko Analyst API probe for Execution Autopsy.
+"""Day-1 CoinGecko Analyst API probe for Venier.
 
 Verifies live endpoint paths, response schemas, security fields, and historical
 OHLCV retention depth on Solana, saving sanitized raw evidence and SHA-256
@@ -380,7 +380,7 @@ def execute_probe_request(
         headers={
             "Accept": "application/json",
             "x-cg-pro-api-key": api_key,
-            "User-Agent": "execution-autopsy-probe/0.1",
+            "User-Agent": "venier-probe/0.1",
         },
         method="GET",
     )
@@ -543,7 +543,7 @@ def build_dry_run_plan(
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Day-1 CoinGecko Analyst API probe for Execution Autopsy (Solana)."
+        description="Day-1 CoinGecko Analyst API probe for Venier (Solana)."
     )
     parser.add_argument(
         "--wallet",

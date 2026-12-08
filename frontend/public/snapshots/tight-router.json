@@ -8,7 +8,7 @@
   "wallet": "DAqCpTpQN1JNCDYLXWir28q1J2eXSufiNNADsSnUQTBZ",
   "label": "Tight-Execution Router Benchmark",
   "attribution": "Data by CoinGecko API",
-  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields.",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
   "headline_metrics": {
     "total_swaps": 15,
     "scored_swaps": 15,

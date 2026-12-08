@@ -121,7 +121,7 @@ class JupiterQuoteClient:
             url = f"{base_url}?{query}"
             req = urllib.request.Request(
                 url,
-                headers={"Accept": "application/json", "User-Agent": "execution-autopsy/0.1"},
+                headers={"Accept": "application/json", "User-Agent": "venier/0.1"},
                 method="GET",
             )
             started = time.perf_counter()

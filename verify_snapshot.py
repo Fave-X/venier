@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1-command offline verifier for Execution Autopsy snapshot bundles."""
+"""1-command offline verifier for Venier snapshot bundles."""
 
 from __future__ import annotations
 

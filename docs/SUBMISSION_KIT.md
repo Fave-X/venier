@@ -7,7 +7,7 @@ Use this checklist to push to GitHub, deploy live to Vercel, record your `<= 3 m
 ## 1. Push to a Brand-New Public GitHub Repo
 
 1. On GitHub, create a **new public repository** named `venier` (or `venier-solana`), empty (no README/license).
-2. Run from `C:\Users\USER\Desktop\EXECUTION AUTOPSY`:
+2. Run from your local project folder:
 
 ```powershell
 git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/venier.git

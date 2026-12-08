@@ -1,4 +1,4 @@
-"""Framework-agnostic HTTP handlers and security controls for Execution Autopsy."""
+"""Framework-agnostic HTTP handlers and security controls for Venier."""
 
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI to audit a Solana wallet and emit a verifiable Execution Autopsy snapshot bundle."""
+"""CLI to audit a Solana wallet and emit a verifiable Venier snapshot bundle."""
 
 from __future__ import annotations
 

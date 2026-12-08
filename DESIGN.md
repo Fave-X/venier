@@ -1,4 +1,4 @@
-# Execution Autopsy — Design System & Anti-Slop Rules (`DESIGN.md`)
+# Venier — Design System & Anti-Slop Rules (`DESIGN.md`)
 
 Synthesized from **Impeccable** (`pbakaus/impeccable`), **Hallmark** (`Nutlope/hallmark`), **ui-ux-pro-max** (`nextlevelbuilder/ui-ux-pro-max-skill`), and **Modern Web Guidance**.
 
@@ -10,4 +10,4 @@ Synthesized from **Impeccable** (`pbakaus/impeccable`), **Hallmark** (`Nutlope/h
 5. **Strict `tabular-nums`:** Every USD figure, bps metric, slot number, timestamp, and table column enforces `font-variant-numeric: tabular-nums` and right-aligned numeric columns.
 6. **Motion With Purpose:** Use `motion/react` (`framer-motion`) spring physics for tab `layoutId` indicators, interactive Execution Dissection transitions, proportional leakage bars, Magic UI `NumberTicker`, and a single restrained `BorderBeam` on the Actionable Retention Directive.
 7. **Accessible Platform Primitives:** Native `<dialog closedby="any">` for the Receipt Drawer with `overscroll-behavior: contain` and pointer-position light-dismiss fallback; semantic `<table>` inside `role="region"` with `container-type: inline-size` and `@container` responsive mobile stacking.
-8. **Mandatory Disclosures:** Always render **"Data by CoinGecko API"** attribution and the computed-verdict disclaimer (*"FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields."*).
+8. **Mandatory Disclosures:** Always render **"Data by CoinGecko API"** attribution and the computed-verdict disclaimer (*"FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields."*).

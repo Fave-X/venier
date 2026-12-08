@@ -78,7 +78,7 @@ class CoinGeckoClient:
             headers={
                 "Accept": "application/json",
                 "x-cg-pro-api-key": self.api_key,
-                "User-Agent": "execution-autopsy/0.1",
+                "User-Agent": "venier/0.1",
             },
             method="GET",
         )

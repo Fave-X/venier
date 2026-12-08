@@ -172,7 +172,7 @@ class SolanaRpcClient:
             headers={
                 "Content-Type": "application/json",
                 "Accept": "application/json",
-                "User-Agent": "execution-autopsy/0.1",
+                "User-Agent": "venier/0.1",
             },
             method="POST",
         )
