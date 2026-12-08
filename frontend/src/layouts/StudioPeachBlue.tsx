@@ -1,0 +1,601 @@
+import { useState } from "react";
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  Check,
+  Copy,
+  Home,
+  Loader2,
+  Scissors,
+  ShieldCheck,
+  Table2,
+  Terminal,
+  Wallet,
+} from "lucide-react";
+import { motion } from "motion/react";
+import { ExecutionDissection } from "@/components/forensics/ExecutionDissection";
+import { RetentionDirective } from "@/components/forensics/RetentionDirective";
+import { RwaSessionCard } from "@/components/forensics/RwaSessionCard";
+import { SwapLedgerTable } from "@/components/forensics/SwapLedgerTable";
+import { VenueLeakageMatrix } from "@/components/forensics/VenueLeakageMatrix";
+import { VerdictBadge } from "@/components/ui/badge";
+import { NumberTicker } from "@/components/ui/number-ticker";
+import { VenierLogo } from "@/components/ui/venier-logo";
+import type { StudioLayoutProps, ViewKey } from "@/layouts/types";
+import { fmtBps, fmtUsd, shortAddr } from "@/lib/utils";
+import type { Verdict } from "@/types/autopsy";
+
+type WorkspaceTab = "overview" | "dissection" | "venues" | "ledger" | "plan";
+
+const WALLET_VIEWS: Array<{ key: ViewKey; label: string }> = [
+  { key: "judge", label: "Overview" },
+  { key: "meme-longtail", label: "Meme DEX" },
+  { key: "xstocks-rwa", label: "xStocks" },
+  { key: "tight-router", label: "Tight Router" },
+];
+
+const SIDEBAR_TABS: Array<{
+  id: WorkspaceTab;
+  label: string;
+  Icon: typeof Home;
+}> = [
+  { id: "overview", label: "Overview", Icon: Home },
+  { id: "dissection", label: "Fill Curve", Icon: Activity },
+  { id: "venues", label: "Venues & RWA", Icon: BarChart3 },
+  { id: "ledger", label: "Swap Ledger", Icon: Table2 },
+  { id: "plan", label: "Action Plan", Icon: Scissors },
+];
+
+const QUICK_VERDICTS: Verdict[] = ["FAIR", "THIN-BOOK", "ROUTING-LEAK"];
+
+/**
+ * Clean Peach & Powder Blue Studio Layout.
+ * Modeled around airy lavender-blue canvas, top pill nav, slim left icon dock, and focused flashcards.
+ */
+export function StudioPeachBlue(p: StudioLayoutProps) {
+  const [tab, setTab] = useState<WorkspaceTab>("overview");
+  const [copiedCli, setCopiedCli] = useState(false);
+
+  const featured = p.selectedSwap ?? p.swaps[0] ?? null;
+  const featuredSymbol = featured
+    ? featured.target_symbol || shortAddr(featured.target_token)
+    : "No Swap";
+
+  let liveDiagnosticNote: string | null = null;
+  if (p.activeView === "live" && !p.auditLoading && !p.auditError) {
+    if (p.metrics.total_swaps === 0) {
+      liveDiagnosticNote =
+        "No recent Solana DEX swaps found in CoinGecko's indexed window (older or transfer-only wallets return 0 swaps).";
+    } else if (p.metrics.scored_swaps === 0 && p.metrics.incomplete_swaps > 0) {
+      liveDiagnosticNote = `Found ${p.metrics.total_swaps} swap(s), but pre-trade pool candles were unavailable — marked INCOMPLETE instead of guessing.`;
+    } else if (p.metrics.total_hidden_cost_usd === 0 && p.metrics.scored_swaps > 0) {
+      liveDiagnosticNote = `All ${p.metrics.scored_swaps} audited swaps executed at or better than pre-trade benchmarks ($0.00 adverse loss).`;
+    }
+  }
+
+  const handleCopyCli = () => {
+    if (!p.verifierCommand) return;
+    navigator.clipboard?.writeText(p.verifierCommand).then(() => {
+      setCopiedCli(true);
+      setTimeout(() => setCopiedCli(false), 1500);
+    });
+  };
+
+  return (
+    <div
+      className="min-h-screen flex flex-col justify-between text-[#1E1B3A]"
+      style={
+        {
+          background:
+            "linear-gradient(135deg, #C7DDF8 0%, #E9E8F8 48%, #F8D5C6 100%)",
+          "--ea-accent": "#2E5BA8",
+          "--ea-bar": "#8DB9F0",
+          "--ea-track": "#E9E8F8",
+          "--ea-accent-fg": "#FFFFFF",
+          "--ea-accent-soft": "#EEF4FD",
+          "--ea-surface-tint": "#F7F6FC",
+          "--ea-highlight-bg": "#FDF2ED",
+          "--ea-highlight-border": "#F5B69E",
+          "--ea-border": "#E5E3F4",
+          "--ea-surface-2": "#E9E8F8",
+          "--ea-cta-bg": "#2E2B59",
+          "--ea-cta-fg": "#FFFFFF",
+          "--ea-text": "#1E1B3A",
+          "--ea-muted": "#4F4B73",
+        } as React.CSSProperties
+      }
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-4 py-5 sm:px-8 sm:py-7">
+        {/* Top Floating Horizontal Pill Bar */}
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          {/* Brand Pill */}
+          <button
+            type="button"
+            onClick={() => setTab("overview")}
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/80 bg-white/90 px-3.5 py-1.5 shadow-xs backdrop-blur-md cursor-pointer transition-colors hover:bg-white"
+          >
+            <VenierLogo className="h-7 w-7 shrink-0" />
+            <span className="text-sm font-semibold tracking-tight text-[#1E1B3A]">
+              Venier
+            </span>
+          </button>
+
+          {/* Center Wallet Scope Pill Bar */}
+          <nav
+            aria-label="Pre-audited mainnet wallets"
+            className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/80 bg-white/90 p-1.5 shadow-xs backdrop-blur-md"
+          >
+            {WALLET_VIEWS.map((v) => {
+              const active = p.activeView === v.key;
+              return (
+                <button
+                  key={v.key}
+                  type="button"
+                  onClick={() => p.onSelectView(v.key)}
+                  aria-pressed={active}
+                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    active ? "text-white" : "text-[#4F4B73] hover:text-[#1E1B3A]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="peach-blue-top-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#2E2B59]"
+                    />
+                  )}
+                  <span className="relative z-10">{v.label}</span>
+                </button>
+              );
+            })}
+            {p.activeView === "live" && (
+              <span className="rounded-full bg-[#F5B69E] px-3 py-1 text-xs font-semibold text-[#3D1C10]">
+                Live Wallet
+              </span>
+            )}
+          </nav>
+
+          {/* Right Receipts Pill Button */}
+          <button
+            type="button"
+            onClick={p.onInspectAllReceipts}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/90 px-4 py-2 text-xs font-semibold text-[#1E1B3A] shadow-xs backdrop-blur-md cursor-pointer transition-colors hover:bg-white"
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#2E5BA8]" />
+            <span>{p.receiptCount} Receipts</span>
+            <ArrowRight className="h-3.5 w-3.5 text-[#4F4B73]" />
+          </button>
+        </header>
+
+        {/* Body Grid: Slim Left Vertical Icon Rail + Airy Main Canvas */}
+        <div className="mt-7 flex flex-col gap-6 lg:flex-row lg:items-start">
+          {/* Left Floating Vertical Icon Dock */}
+          <aside className="flex shrink-0 justify-center lg:sticky lg:top-7">
+            <nav
+              aria-label="Workspace views"
+              className="inline-flex flex-row items-center gap-1.5 rounded-full border border-white/80 bg-white/90 p-2 shadow-sm backdrop-blur-md lg:flex-col"
+            >
+              {SIDEBAR_TABS.map((item) => {
+                const active = tab === item.id;
+                const Icon = item.Icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTab(item.id)}
+                    aria-label={item.label}
+                    aria-pressed={active}
+                    title={item.label}
+                    className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#2E2B59] text-white shadow-xs"
+                        : "text-[#4F4B73] hover:bg-[#E9E8F8] hover:text-[#1E1B3A]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                );
+              })}
+
+              <span
+                className="mx-1 h-5 w-px bg-[#E5E3F4] lg:mx-0 lg:my-1 lg:h-px lg:w-5"
+                aria-hidden="true"
+              />
+
+              <button
+                type="button"
+                onClick={p.onInspectAllReceipts}
+                aria-label="SHA-256 Receipts"
+                title="SHA-256 Receipts"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-[#2E5BA8] transition-colors hover:bg-[#EEF4FD] cursor-pointer"
+              >
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </nav>
+          </aside>
+
+          {/* Main Workspace Area */}
+          <main className="flex-1 min-w-0">
+            {tab === "overview" && (
+              <div className="space-y-8">
+                {/* Airy Editorial Hero Band */}
+                <section className="px-1 pt-2 sm:pt-4">
+                  <h1 className="font-display-grotesk text-4xl font-bold tracking-tight text-[#1E1B3A] sm:text-6xl">
+                    <NumberTicker
+                      value={p.metrics.total_hidden_cost_usd}
+                      prefix="$"
+                      decimals={2}
+                    />{" "}
+                    <span className="font-medium text-[#4F4B73]">hidden cost</span>
+                  </h1>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4F4B73] text-pretty">
+                    Solana execution forensics across {p.metrics.scored_swaps} verified swaps ·{" "}
+                    {fmtUsd(p.metrics.total_volume_usd)} volume ·{" "}
+                    {fmtBps(p.metrics.volume_weighted_cost_bps)} VWAP ({p.headlineLabel}).
+                  </p>
+                  {liveDiagnosticNote && (
+                    <p className="mt-2 max-w-2xl text-xs font-medium text-[#2E5BA8] text-pretty">
+                      {liveDiagnosticNote}
+                    </p>
+                  )}
+                </section>
+
+                {/* 3 Focused Floating Flashcards */}
+                <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+                  {/* Flashcard 1 — Live Wallet Audit */}
+                  <div className="flex flex-col justify-between gap-5 rounded-[28px] border border-white/85 bg-white/92 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.14)] backdrop-blur-md lg:col-span-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <h2 className="text-xl font-bold tracking-tight text-[#1E1B3A]">
+                          Audit Your Wallet
+                        </h2>
+                        <span className="rounded-full bg-[#F5B69E] px-2.5 py-0.5 text-xs font-semibold text-[#3D1C10]">
+                          Live RPC
+                        </span>
+                      </div>
+
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          p.onRunLiveAudit();
+                        }}
+                        className="mt-4"
+                      >
+                        <div className="relative flex items-center">
+                          <input
+                            value={p.walletInput}
+                            onChange={(e) => p.onChangeWalletInput(e.target.value)}
+                            placeholder="Paste Solana wallet pubkey..."
+                            aria-label="Solana wallet address"
+                            className="h-11 w-full rounded-full border border-[#D7D5EE] bg-[#F7F6FC] pl-4 pr-12 font-mono-tech text-xs text-[#1E1B3A] placeholder:text-[#4F4B73] placeholder:opacity-100 focus:border-[#2E2B59] focus:bg-white focus:outline-none"
+                          />
+                          <button
+                            type="submit"
+                            disabled={p.auditLoading}
+                            aria-label="Run live wallet audit"
+                            className="absolute right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#2E2B59] text-white transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                          >
+                            {p.auditLoading ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            )}
+                          </button>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => p.onConnectWallet("phantom")}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#D7D5EE] bg-white px-3 py-1 text-xs font-medium text-[#1E1B3A] hover:border-[#2E2B59] cursor-pointer"
+                          >
+                            <Wallet className="h-3 w-3 text-[#2E5BA8]" />
+                            Phantom
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => p.onConnectWallet("solflare")}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#D7D5EE] bg-white px-3 py-1 text-xs font-medium text-[#1E1B3A] hover:border-[#2E2B59] cursor-pointer"
+                          >
+                            Solflare
+                          </button>
+                        </div>
+                      </form>
+
+                      <p
+                        className={`mt-2.5 text-xs leading-snug text-pretty ${
+                          p.auditError ? "font-medium text-red-700" : "text-[#4F4B73]"
+                        }`}
+                      >
+                        {p.auditError ||
+                          liveDiagnosticNote ||
+                          (p.activeView === "live"
+                            ? p.auditStatus
+                            : "No wallet connect required — read-only public lookup.")}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 border-t border-[#E5E3F4] pt-4">
+                      {QUICK_VERDICTS.map((v) => (
+                        <span key={v} className="inline-flex items-center gap-1.5">
+                          <VerdictBadge verdict={v} light />
+                          <span className="font-mono-tech text-xs font-semibold text-[#1E1B3A] tnum">
+                            {p.metrics.verdict_counts[v] ?? 0}
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Flashcard 2 — Featured Swap Spotlight */}
+                  <div className="flex flex-col justify-between gap-5 rounded-[28px] border border-white/85 bg-white/92 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.14)] backdrop-blur-md lg:col-span-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-xs font-medium text-[#4F4B73]">
+                          Featured Swap
+                        </span>
+                        <div className="mt-1 flex flex-wrap items-center gap-2">
+                          <h2 className="text-xl font-bold tracking-tight text-[#1E1B3A]">
+                            {featuredSymbol}
+                          </h2>
+                          {featured && <VerdictBadge verdict={featured.verdict} light />}
+                        </div>
+                        <p className="mt-1 font-mono-tech text-xs text-[#4F4B73]">
+                          {featured ? `${featured.pool_dex} · ${featured.kind}` : "—"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setTab("dissection")}
+                        aria-label="Inspect selected swap curve"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E3F4] bg-[#F7F6FC] text-[#1E1B3A] transition-colors hover:border-[#2E2B59] cursor-pointer"
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-3 border-y border-[#E5E3F4] py-4">
+                      <div>
+                        <span className="block text-xs text-[#4F4B73]">Volume</span>
+                        <strong className="mt-0.5 block font-mono-tech text-sm font-semibold text-[#1E1B3A] tnum">
+                          {featured ? fmtUsd(featured.volume_usd, 0) : "—"}
+                        </strong>
+                      </div>
+                      <div>
+                        <span className="block text-xs text-[#4F4B73]">Slippage</span>
+                        <strong className="mt-0.5 block font-mono-tech text-sm font-semibold text-[#2E5BA8] tnum">
+                          {featured ? fmtBps(featured.hidden_cost_bps) : "—"}
+                        </strong>
+                      </div>
+                      <div>
+                        <span className="block text-xs text-[#4F4B73]">Leakage</span>
+                        <strong className="mt-0.5 block font-mono-tech text-sm font-semibold text-[#1E1B3A] tnum">
+                          {featured ? fmtUsd(featured.hidden_cost_usd) : "—"}
+                        </strong>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setTab("dissection")}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2E2B59] py-2.5 text-xs font-semibold text-white transition-opacity hover:opacity-90 cursor-pointer"
+                    >
+                      <span>Inspect Fill Curve</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Flashcard 3 — Quick Insights & Cut Your Loss */}
+                  <div className="relative flex flex-col justify-between gap-5 overflow-hidden rounded-[28px] border border-white/85 bg-white/92 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.14)] backdrop-blur-md lg:col-span-3">
+                    <span
+                      className="absolute inset-x-0 top-0 h-1.5 bg-[#F5B69E]"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <span className="text-xs font-medium text-[#4F4B73]">
+                        Quick Insights
+                      </span>
+                      <h2 className="mt-1 text-lg font-bold tracking-tight text-[#1E1B3A]">
+                        Execution Pulse
+                      </h2>
+
+                      <dl className="mt-4 grid gap-3 text-xs">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <dt className="text-[#4F4B73]">Top Cost Venue</dt>
+                          <dd className="font-mono-tech font-semibold text-[#1E1B3A]">
+                            {p.metrics.worst_venue ?? "—"}
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <dt className="text-[#4F4B73]">xStocks RWA</dt>
+                          <dd className="font-mono-tech font-semibold text-[#1E1B3A] tnum">
+                            {p.rwa.rwa_swap_count} swaps
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2">
+                          <dt className="text-[#4F4B73]">Max Single Clip</dt>
+                          <dd className="font-mono-tech font-semibold text-[#2E5BA8] tnum">
+                            {fmtUsd(p.retention.recommended_max_clip_usd)}
+                          </dd>
+                        </div>
+                      </dl>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setTab("ledger")}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E9E8F8] py-2.5 text-xs font-semibold text-[#1E1B3A] transition-colors hover:bg-[#D7D5EE] cursor-pointer"
+                    >
+                      <span>View Swaps ({p.swaps.length})</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </section>
+              </div>
+            )}
+
+            {tab === "dissection" && (
+              <section className="rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.12)]">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-bold tracking-tight text-[#1E1B3A]">
+                      Fill-vs-Oracle Execution Dissection
+                    </h2>
+                    <p className="text-xs text-[#4F4B73]">
+                      Pre-trade CoinGecko benchmark compared against actual on-chain fill price.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTab("ledger")}
+                      className="rounded-full border border-[#D7D5EE] bg-[#F7F6FC] px-3 py-1.5 text-xs font-semibold text-[#1E1B3A] hover:border-[#2E2B59] cursor-pointer"
+                    >
+                      Pick Another Swap
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTab("overview")}
+                      className="rounded-full bg-[#E9E8F8] px-3 py-1.5 text-xs font-semibold text-[#1E1B3A] hover:bg-[#D7D5EE] cursor-pointer"
+                    >
+                      Back to Overview
+                    </button>
+                  </div>
+                </div>
+                <ExecutionDissection
+                  swap={p.selectedSwap}
+                  light
+                  onInspectReceipts={p.onInspectSwapReceipts}
+                />
+              </section>
+            )}
+
+            {tab === "venues" && (
+              <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div className="rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.12)]">
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <h2 className="text-lg font-bold tracking-tight text-[#1E1B3A]">
+                      DEX Venue Leakage
+                    </h2>
+                    <span className="font-mono-tech text-xs text-[#4F4B73]">
+                      Worst: {p.metrics.worst_venue ?? "—"}
+                    </span>
+                  </div>
+                  <VenueLeakageMatrix venues={p.venues} light />
+                </div>
+
+                <div className="rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.12)]">
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <h2 className="text-lg font-bold tracking-tight text-[#1E1B3A]">
+                      xStocks / Ondo Equity Window
+                    </h2>
+                    <span className="font-mono-tech text-xs text-[#4F4B73]">
+                      US Eastern Hours
+                    </span>
+                  </div>
+                  <RwaSessionCard
+                    rwa={p.rwa}
+                    light
+                    onSelectRwaWallet={() => {
+                      p.onSelectView("xstocks-rwa");
+                    }}
+                  />
+                </div>
+              </section>
+            )}
+
+            {tab === "ledger" && (
+              <section className="rounded-[28px] border border-white/85 bg-white/95 p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.12)]">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-lg font-bold tracking-tight text-[#1E1B3A]">
+                      Verified Swap Ledger
+                    </h2>
+                    <p className="text-xs text-[#4F4B73]">
+                      Select any row to update the active fill curve, then click Dissect Selected.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setTab("dissection")}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#2E2B59] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
+                  >
+                    <span>Dissect Selected ({featuredSymbol})</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <SwapLedgerTable
+                  swaps={p.swaps}
+                  selectedSwapId={p.selectedSwap?.trade_id ?? null}
+                  onSelectSwap={p.onSelectSwap}
+                  onInspectReceipts={p.onInspectSwapReceipts}
+                  verdictFilter={p.verdictFilter}
+                  onChangeFilter={p.onChangeFilter}
+                  balanceSummary={p.balanceSummary}
+                  light
+                  flat
+                  layoutPrefix="peach-blue"
+                />
+              </section>
+            )}
+
+            {tab === "plan" && (
+              <section className="rounded-[28px] border border-[#F5B69E] bg-[#FDF2ED] p-6 shadow-[0_18px_40px_-18px_rgba(30,27,58,0.12)]">
+                <RetentionDirective
+                  card={p.retention}
+                  verifierCommand={null}
+                  accentColor="#2E5BA8"
+                  light
+                  showBeam={false}
+                  flat
+                />
+
+                {p.verifierCommand && (
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5B69E]/70 pt-4">
+                    <div className="flex items-center gap-2 overflow-x-auto text-xs text-[#3D1C10]">
+                      <Terminal className="h-3.5 w-3.5 shrink-0 text-[#2E5BA8]" />
+                      <code className="font-mono-tech whitespace-nowrap">
+                        {p.verifierCommand}
+                      </code>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyCli}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#2E2B59] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
+                    >
+                      {copiedCli ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#8DB9F0]" />
+                          Copied CLI
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          Copy Offline Proof CLI
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </section>
+            )}
+          </main>
+        </div>
+      </div>
+
+      {/* Minimal Single-Line Grounded Footer */}
+      <footer className="border-t border-white/60 bg-white/45 px-6 py-3.5 text-xs text-[#4F4B73] backdrop-blur-sm">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2">
+          <span>
+            <strong>Data by CoinGecko API</strong> · Solana Mainnet RPC Transaction Verification
+          </span>
+          <span>
+            Verdicts (FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, INCOMPLETE) are computed deterministically by Venier, not CoinGecko API fields.
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

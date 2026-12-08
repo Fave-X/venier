@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-serif-editorial {
+    font-family: "Newsreader", Georgia, serif;
+  }
+
+  .font-display-grotesk {
+    font-family: "Archivo", "IBM Plex Sans", sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+  }
+}
+
+/* Native modal dialog scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive accessible table container (Modern Web Guidance) */
+.ea-table-region {
+  container-type: inline-size;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(540px, 72vh);
+}
+
+@container (width < 640px) {
+  .ea-responsive-table,
+  .ea-responsive-table thead,
+  .ea-responsive-table tbody,
+  .ea-responsive-table tr,
+  .ea-responsive-table th,
+  .ea-responsive-table td {
+    display: block;
+  }
+
+  .ea-responsive-table thead {
+    display: none;
+  }
+
+  .ea-responsive-table tbody tr {
+    margin: 0.625rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .ea-responsive-table tbody th,
+  .ea-responsive-table tbody td {
+    border-bottom: 0;
+    padding: 0.25rem 0.35rem;
+    text-align: left !important;
+  }
+}
+
+@keyframes border-beam-sweep {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}

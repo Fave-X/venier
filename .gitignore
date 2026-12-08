@@ -19,6 +19,9 @@ node_modules/
 .vite/
 frontend/dist/
 
+# Third-party agent skill packs
+.agents/
+
 # OS & Editor
 .DS_Store
 Thumbs.db
