@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-06T22:24:02Z",
+  "generated_at": "2026-12-08T19:04:45Z",
   "attribution": "Data by CoinGecko API",
-  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, ADVERSE-FILL, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
   "total_wallets": 3,
   "total_receipts": 220,
   "headline_metrics": {
@@ -12,74 +12,35 @@
     "swaps_over_100bps": 1,
     "pct_over_100bps": 2.4,
     "total_volume_usd": 110479.76,
-    "total_hidden_cost_usd": 341.45,
-    "avg_hidden_cost_bps": 24.03,
-    "volume_weighted_cost_bps": 30.91,
+    "total_hidden_cost_usd": 367.09,
+    "avg_hidden_cost_bps": 25.68,
+    "volume_weighted_cost_bps": 33.23,
     "verdict_counts": {
       "FAIR": 34,
       "THIN-BOOK": 3,
-      "ROUTING-LEAK": 4,
+      "ROUTING-LEAK": 2,
+      "ADVERSE-FILL": 2,
       "SANDWICH-PATTERN": 0,
       "INCOMPLETE": 0
     },
-    "worst_venue": "zerofi",
-    "best_venue": "pumpswap"
+    "worst_venue": "meteora",
+    "worst_venue_by_bps": "meteora",
+    "best_venue": "raydium-clmm",
+    "best_venue_by_bps": "raydium-clmm",
+    "costliest_venue_by_usd": "zerofi"
   },
   "venue_leaderboard": [
-    {
-      "pool_dex": "zerofi",
-      "swap_count": 8,
-      "scored_swaps": 8,
-      "total_volume_usd": 87804.57,
-      "total_hidden_cost_usd": 227.01,
-      "adverse_swaps_over_100bps": 0,
-      "sandwich_count": 0,
-      "avg_cost_bps": 24.11,
-      "volume_weighted_cost_bps": 25.85
-    },
-    {
-      "pool_dex": "humidifi",
-      "swap_count": 2,
-      "scored_swaps": 2,
-      "total_volume_usd": 8429.61,
-      "total_hidden_cost_usd": 51.99,
-      "adverse_swaps_over_100bps": 0,
-      "sandwich_count": 0,
-      "avg_cost_bps": 49.94,
-      "volume_weighted_cost_bps": 61.68
-    },
     {
       "pool_dex": "meteora",
       "swap_count": 10,
       "scored_swaps": 10,
       "total_volume_usd": 4981.49,
-      "total_hidden_cost_usd": 40.14,
+      "total_hidden_cost_usd": 42.49,
       "adverse_swaps_over_100bps": 1,
       "sandwich_count": 0,
-      "avg_cost_bps": 24.34,
-      "volume_weighted_cost_bps": 80.58
-    },
-    {
-      "pool_dex": "orca",
-      "swap_count": 5,
-      "scored_swaps": 5,
-      "total_volume_usd": 5638.24,
-      "total_hidden_cost_usd": 13.58,
-      "adverse_swaps_over_100bps": 0,
-      "sandwich_count": 0,
-      "avg_cost_bps": 25.64,
-      "volume_weighted_cost_bps": 24.09
-    },
-    {
-      "pool_dex": "raydium-clmm",
-      "swap_count": 11,
-      "scored_swaps": 11,
-      "total_volume_usd": 3149.41,
-      "total_hidden_cost_usd": 6.85,
-      "adverse_swaps_over_100bps": 0,
-      "sandwich_count": 0,
-      "avg_cost_bps": 10.28,
-      "volume_weighted_cost_bps": 21.75
+      "avg_cost_bps": 30.13,
+      "volume_weighted_cost_bps": 85.3,
+      "small_sample": false
     },
     {
       "pool_dex": "raydium",
@@ -90,18 +51,56 @@
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
       "avg_cost_bps": 43.56,
-      "volume_weighted_cost_bps": 41.07
+      "volume_weighted_cost_bps": 41.07,
+      "small_sample": false
     },
     {
-      "pool_dex": "byreal",
-      "swap_count": 1,
-      "scored_swaps": 1,
-      "total_volume_usd": 127.45,
-      "total_hidden_cost_usd": 0.43,
+      "pool_dex": "zerofi",
+      "swap_count": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 87804.57,
+      "total_hidden_cost_usd": 250.3,
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
-      "avg_cost_bps": 33.46,
-      "volume_weighted_cost_bps": 33.74
+      "avg_cost_bps": 25.31,
+      "volume_weighted_cost_bps": 28.51,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "orca",
+      "swap_count": 5,
+      "scored_swaps": 5,
+      "total_volume_usd": 5638.24,
+      "total_hidden_cost_usd": 13.58,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 25.64,
+      "volume_weighted_cost_bps": 24.09,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "raydium-clmm",
+      "swap_count": 11,
+      "scored_swaps": 11,
+      "total_volume_usd": 3149.41,
+      "total_hidden_cost_usd": 6.85,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 10.28,
+      "volume_weighted_cost_bps": 21.75,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "humidifi",
+      "swap_count": 2,
+      "scored_swaps": 2,
+      "total_volume_usd": 8429.61,
+      "total_hidden_cost_usd": 51.99,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 49.94,
+      "volume_weighted_cost_bps": 61.68,
+      "small_sample": true
     },
     {
       "pool_dex": "pumpswap",
@@ -112,7 +111,20 @@
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
       "avg_cost_bps": 43.73,
-      "volume_weighted_cost_bps": 43.92
+      "volume_weighted_cost_bps": 43.92,
+      "small_sample": true
+    },
+    {
+      "pool_dex": "byreal",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 127.45,
+      "total_hidden_cost_usd": 0.43,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 33.46,
+      "volume_weighted_cost_bps": 33.74,
+      "small_sample": true
     }
   ],
   "rwa_session_breakdown": {
@@ -144,18 +156,22 @@
         "swaps_over_100bps": 1,
         "pct_over_100bps": 9.1,
         "total_volume_usd": 100936.47,
-        "total_hidden_cost_usd": 318.51,
-        "avg_hidden_cost_bps": 36.81,
-        "volume_weighted_cost_bps": 31.56,
+        "total_hidden_cost_usd": 344.16,
+        "avg_hidden_cost_bps": 42.95,
+        "volume_weighted_cost_bps": 34.1,
         "verdict_counts": {
           "FAIR": 7,
           "THIN-BOOK": 2,
           "ROUTING-LEAK": 2,
+          "ADVERSE-FILL": 0,
           "SANDWICH-PATTERN": 0,
           "INCOMPLETE": 0
         },
-        "worst_venue": "zerofi",
-        "best_venue": "raydium-clmm"
+        "worst_venue": "meteora",
+        "worst_venue_by_bps": "meteora",
+        "best_venue": "zerofi",
+        "best_venue_by_bps": "zerofi",
+        "costliest_venue_by_usd": "zerofi"
       },
       "rwa_session_breakdown": {
         "rwa_swap_count": 0,
@@ -193,12 +209,16 @@
         "verdict_counts": {
           "FAIR": 13,
           "THIN-BOOK": 0,
-          "ROUTING-LEAK": 2,
+          "ROUTING-LEAK": 0,
+          "ADVERSE-FILL": 2,
           "SANDWICH-PATTERN": 0,
           "INCOMPLETE": 0
         },
         "worst_venue": "orca",
-        "best_venue": "raydium"
+        "worst_venue_by_bps": "orca",
+        "best_venue": "raydium-clmm",
+        "best_venue_by_bps": "raydium-clmm",
+        "costliest_venue_by_usd": "orca"
       },
       "rwa_session_breakdown": {
         "rwa_swap_count": 9,
@@ -237,11 +257,15 @@
           "FAIR": 14,
           "THIN-BOOK": 1,
           "ROUTING-LEAK": 0,
+          "ADVERSE-FILL": 0,
           "SANDWICH-PATTERN": 0,
           "INCOMPLETE": 0
         },
         "worst_venue": "zerofi",
-        "best_venue": "raydium-clmm"
+        "worst_venue_by_bps": "zerofi",
+        "best_venue": "meteora",
+        "best_venue_by_bps": "meteora",
+        "costliest_venue_by_usd": "zerofi"
       },
       "rwa_session_breakdown": {
         "rwa_swap_count": 0,

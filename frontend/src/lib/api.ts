@@ -1,4 +1,4 @@
-import type { JudgeSummary, WalletSnapshot } from "@/types/autopsy";
+import type { JudgeSummary, PopulationStudy, WalletSnapshot } from "@/types/autopsy";
 
 async function fetchJsonWithFallback<T>(primary: string, fallback?: string): Promise<T> {
   try {
@@ -21,6 +21,18 @@ async function fetchJsonWithFallback<T>(primary: string, fallback?: string): Pro
 
 export async function fetchJudgeSummary(): Promise<JudgeSummary> {
   return fetchJsonWithFallback<JudgeSummary>("/api/snapshots", "/snapshots/judge_summary.json");
+}
+
+export async function fetchPopulationStudy(): Promise<PopulationStudy | null> {
+  try {
+    const res = await fetch("/snapshots/population_study.json", {
+      headers: { Accept: "application/json" },
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as PopulationStudy;
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchCuratedSnapshot(slug: string): Promise<WalletSnapshot> {

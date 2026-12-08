@@ -2,6 +2,7 @@ export type Verdict =
   | "FAIR"
   | "THIN-BOOK"
   | "ROUTING-LEAK"
+  | "ADVERSE-FILL"
   | "SANDWICH-PATTERN"
   | "INCOMPLETE";
 
@@ -9,6 +10,7 @@ export interface VerdictCounts {
   FAIR: number;
   "THIN-BOOK": number;
   "ROUTING-LEAK": number;
+  "ADVERSE-FILL"?: number;
   "SANDWICH-PATTERN": number;
   INCOMPLETE: number;
 }
@@ -25,7 +27,10 @@ export interface HeadlineMetrics {
   volume_weighted_cost_bps: number | null;
   verdict_counts: VerdictCounts;
   worst_venue: string | null;
+  worst_venue_by_bps?: string | null;
   best_venue: string | null;
+  best_venue_by_bps?: string | null;
+  costliest_venue_by_usd?: string | null;
 }
 
 export interface VenueRow {
@@ -38,6 +43,7 @@ export interface VenueRow {
   sandwich_count: number;
   avg_cost_bps: number | null;
   volume_weighted_cost_bps: number | null;
+  small_sample?: boolean;
 }
 
 export interface RwaSessionSlice {
@@ -245,4 +251,37 @@ export interface JudgeSummary {
   venue_leaderboard: VenueRow[];
   rwa_session_breakdown: RwaSessionBreakdown;
   wallets: JudgeWalletCard[];
+}
+
+export interface PopulationTopLeak {
+  trade_id: string;
+  tx_hash: string;
+  block_timestamp: string;
+  pool_dex: string;
+  target_symbol: string | null;
+  kind: string;
+  volume_usd: number | null;
+  hidden_cost_bps: number | null;
+  hidden_cost_usd: number | null;
+  verdict: Verdict;
+  reason: string;
+}
+
+export interface PopulationStudy {
+  schema_version: string;
+  generated_at: string;
+  attribution: string;
+  disclaimer: string;
+  study_scope: {
+    cohort: string;
+    max_swaps_per_wallet: number;
+    earliest_swap_utc: string | null;
+    latest_swap_utc: string | null;
+  };
+  total_wallets: number;
+  total_receipts: number;
+  headline_metrics: HeadlineMetrics;
+  venue_leaderboard: VenueRow[];
+  rwa_session_breakdown: RwaSessionBreakdown;
+  top_leaks: PopulationTopLeak[];
 }

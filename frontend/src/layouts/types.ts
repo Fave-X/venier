@@ -2,6 +2,7 @@ import type {
   BalanceSummary,
   HeadlineMetrics,
   JudgeSummary,
+  PopulationStudy,
   RetentionCard,
   RwaSessionBreakdown,
   SwapRecord,
@@ -16,6 +17,7 @@ export interface StudioLayoutProps {
   activeView: ViewKey;
   onSelectView: (view: ViewKey) => void;
   judgeSummary: JudgeSummary | null;
+  populationStudy: PopulationStudy | null;
   activeSnapshot: WalletSnapshot | null;
   swaps: SwapRecord[];
   receiptCount: number;

@@ -24,12 +24,14 @@ ROUTING_LEAK_MIN_BPS = 75.0
 THIN_BOOK_RESERVE_USD = 50_000.0
 THIN_BOOK_IMPACT_RATIO = 0.01
 SANDWICH_MAX_SLOT_SPAN = 2
-SANDWICH_MAX_SEC_SPAN = 2
+SANDWICH_MAX_SEC_SPAN = 1
+MIN_VENUE_SWAPS_FOR_RANKING = 3
 
 VERDICTS = (
     "FAIR",
     "THIN-BOOK",
     "ROUTING-LEAK",
+    "ADVERSE-FILL",
     "SANDWICH-PATTERN",
     "INCOMPLETE",
 )
@@ -218,28 +220,34 @@ def extract_pretrade_reference_from_ohlcv(
 
     interval = 1 if resolution == "second" else (60 if resolution == "minute" else 3600)
 
-    # Prefer the pre-trade OPEN of the candle that contains trade_epoch
-    for ts_sec, open_p, _ in candles:
-        if ts_sec <= trade_epoch < ts_sec + interval:
-            return {
-                "ref_price_usd": float(open_p),
-                "candle_ts": ts_sec,
-                "resolution": resolution,
-                "price_field": "open",
-                "gap_sec": int(trade_epoch - ts_sec),
-            }
-
-    # Otherwise use the CLOSE of the nearest preceding candle within max_gap_sec
-    preceding = [c for c in candles if c[0] <= trade_epoch and (trade_epoch - c[0]) <= max_gap_sec]
-    if preceding:
-        ts_sec, _, close_p = preceding[-1]
+    # Primary path: use the CLOSE of the latest strictly-prior candle (ts + interval <= trade_epoch)
+    # so a swap in a quiet pool can never benchmark against its own fill price.
+    strict_prior = [
+        c
+        for c in candles
+        if c[0] + interval <= trade_epoch and (trade_epoch - (c[0] + interval)) <= max_gap_sec
+    ]
+    if strict_prior:
+        ts_sec, _, close_p = strict_prior[-1]
         return {
             "ref_price_usd": float(close_p),
             "candle_ts": ts_sec,
             "resolution": resolution,
             "price_field": "prior_close",
-            "gap_sec": int(trade_epoch - ts_sec),
+            "gap_sec": int(trade_epoch - (ts_sec + interval)),
         }
+
+    # Secondary fallback: containing candle OPEN ONLY for multi-second candles where open occurred strictly before trade_epoch.
+    if interval >= 60:
+        for ts_sec, open_p, _ in candles:
+            if ts_sec < trade_epoch < ts_sec + interval:
+                return {
+                    "ref_price_usd": float(open_p),
+                    "candle_ts": ts_sec,
+                    "resolution": resolution,
+                    "price_field": "open",
+                    "gap_sec": int(trade_epoch - ts_sec),
+                }
 
     return None
 
@@ -560,11 +568,11 @@ def adjudicate_swap(
         adverse_bps = max(0.0, hidden_cost_bps)
         hidden_cost_usd = round(volume_usd * (adverse_bps / 10_000.0), 4)
 
-    # Deterministic 5-state verdict logic
+    # Deterministic 6-state verdict logic
     if sandwich_proof["detected"]:
         verdict = "SANDWICH-PATTERN"
         reason = (
-            f"Verified same-pool bracketing (A -> Victim -> A) by "
+            f"Objective same-pool bracket pattern (A -> Victim -> A) by "
             f"{sandwich_proof['attacker_address']} within "
             f"{sandwich_proof['slot_span']} slot(s)."
         )
@@ -612,10 +620,10 @@ def adjudicate_swap(
                 f"(${pool_reserve_usd:,.0f})."
             )
         else:
-            verdict = "ROUTING-LEAK"
+            verdict = "ADVERSE-FILL"
             reason = (
-                f"Fill deviated {hidden_cost_bps:+.2f} bps from pre-trade market reference "
-                f"despite adequate pool liquidity."
+                f"Fill deviated {hidden_cost_bps:+.2f} bps from pre-trade benchmark on a deep pool "
+                f"without >= {ROUTING_LEAK_MIN_BPS:.0f} bps cross-pool routing evidence."
             )
 
     return {
@@ -700,12 +708,14 @@ def build_venue_leakage_leaderboard(swaps: list[dict[str, Any]]) -> list[dict[st
             if b["total_volume_usd"] > 0
             else None
         )
+        b["small_sample"] = b["scored_swaps"] < MIN_VENUE_SWAPS_FOR_RANKING
         rows.append(b)
 
     rows.sort(
         key=lambda r: (
+            r["small_sample"],
+            -(r["volume_weighted_cost_bps"] if r["volume_weighted_cost_bps"] is not None else -9999.0),
             -(r["total_hidden_cost_usd"]),
-            -(r["avg_cost_bps"] if r["avg_cost_bps"] is not None else -9999.0),
             r["pool_dex"],
         )
     )
@@ -832,7 +842,7 @@ def build_retention_card(
             )
         else:
             lines.append(
-                "3. Verify mint/freeze authority flags and trade tokenized stocks during US market hours (09:30-16:00 ET) for tighter spreads."
+                "3. Check mint/freeze authority flags and top-10 holder concentration before sizing into long-tail tokens."
             )
 
     return {
@@ -866,8 +876,41 @@ def compute_headline_metrics(swaps: list[dict[str, Any]]) -> dict[str, Any]:
     vw_bps = round((total_cost / total_vol) * 10_000.0, 2) if total_vol > 0 else None
 
     leaderboard = build_venue_leakage_leaderboard(swaps)
-    worst_venue = leaderboard[0]["pool_dex"] if leaderboard else None
-    best_venue = leaderboard[-1]["pool_dex"] if leaderboard else None
+    qualified = [
+        v
+        for v in leaderboard
+        if v.get("scored_swaps", 0) >= MIN_VENUE_SWAPS_FOR_RANKING
+        and v.get("volume_weighted_cost_bps") is not None
+    ]
+    pool_set = (
+        qualified
+        if qualified
+        else [v for v in leaderboard if v.get("volume_weighted_cost_bps") is not None]
+    )
+    worst_by_bps = (
+        max(
+            pool_set,
+            key=lambda v: (v["volume_weighted_cost_bps"], v["total_hidden_cost_usd"]),
+        )["pool_dex"]
+        if pool_set
+        else None
+    )
+    best_by_bps = (
+        min(
+            pool_set,
+            key=lambda v: (v["volume_weighted_cost_bps"], -v["scored_swaps"]),
+        )["pool_dex"]
+        if pool_set
+        else None
+    )
+    costliest_by_usd = (
+        max(
+            leaderboard,
+            key=lambda v: (v["total_hidden_cost_usd"], v["scored_swaps"]),
+        )["pool_dex"]
+        if leaderboard
+        else None
+    )
 
     return {
         "total_swaps": len(swaps),
@@ -880,6 +923,9 @@ def compute_headline_metrics(swaps: list[dict[str, Any]]) -> dict[str, Any]:
         "avg_hidden_cost_bps": avg_bps,
         "volume_weighted_cost_bps": vw_bps,
         "verdict_counts": verdict_counts,
-        "worst_venue": worst_venue,
-        "best_venue": best_venue,
+        "worst_venue": worst_by_bps,
+        "worst_venue_by_bps": worst_by_bps,
+        "best_venue": best_by_bps,
+        "best_venue_by_bps": best_by_bps,
+        "costliest_venue_by_usd": costliest_by_usd,
     }

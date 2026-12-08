@@ -287,30 +287,35 @@ export function ExecutionDissection({
         </div>
       </div>
 
-      {/* Token Risk Flags */}
-      <div className="flex flex-wrap items-center gap-2 text-xs">
-        {riskFlags.length === 0 ? (
-          <span className={cn("inline-flex items-center gap-1.5", light ? "text-emerald-800" : "text-emerald-300")}>
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Authorities clear · GT {swap.token_risk?.gt_score ?? "—"} · Top-10{" "}
-            {swap.token_risk?.top_10_holder_pct != null ? `${swap.token_risk.top_10_holder_pct}%` : "—"}
-          </span>
-        ) : (
-          riskFlags.map((flag) => (
-            <span
-              key={flag}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-mono-tech",
-                light
-                  ? "border-amber-200 bg-amber-50 text-amber-900"
-                  : "border-amber-500/25 bg-amber-500/10 text-amber-200"
-              )}
-            >
-              <ShieldAlert className="h-3 w-3" />
-              {flag}
+      {/* Token Risk Flags & Attribution */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          {riskFlags.length === 0 ? (
+            <span className={cn("inline-flex items-center gap-1.5", light ? "text-emerald-800" : "text-emerald-300")}>
+              <ShieldCheck className="h-3.5 w-3.5" />
+              Authorities clear · GT {swap.token_risk?.gt_score ?? "—"} · Top-10{" "}
+              {swap.token_risk?.top_10_holder_pct != null ? `${swap.token_risk.top_10_holder_pct}%` : "—"}
             </span>
-          ))
-        )}
+          ) : (
+            riskFlags.map((flag) => (
+              <span
+                key={flag}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-mono-tech",
+                  light
+                    ? "border-amber-200 bg-amber-50 text-amber-900"
+                    : "border-amber-500/25 bg-amber-500/10 text-amber-200"
+                )}
+              >
+                <ShieldAlert className="h-3 w-3" />
+                {flag}
+              </span>
+            ))
+          )}
+        </div>
+        <span className={cn("text-xs", light ? "text-[var(--ea-muted,#4F4B73)]" : "text-[#9ca3af]")}>
+          Data by CoinGecko API
+        </span>
       </div>
     </motion.div>
   );

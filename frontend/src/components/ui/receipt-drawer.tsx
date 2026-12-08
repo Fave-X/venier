@@ -102,7 +102,7 @@ export function ReceiptDrawer({
             </h1>
           </div>
           <p className={cn("mt-0.5 text-xs", light ? "text-[#475569]" : "text-[#9ca3af]")}>
-            {subtitle}
+            {subtitle} · <strong>Data by CoinGecko API</strong>
           </p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {sources.map((src) => (
@@ -111,7 +111,7 @@ export function ReceiptDrawer({
                 type="button"
                 onClick={() => setSourceFilter(src)}
                 className={cn(
-                  "rounded-full border px-2.5 py-0.5 text-[11px] font-medium font-mono-tech cursor-pointer",
+                  "rounded-full border px-2.5 py-0.5 text-xs font-medium font-mono-tech cursor-pointer",
                   sourceFilter === src
                     ? "border-[var(--ea-accent,#10b981)] bg-[var(--ea-accent-soft,rgba(16,185,129,0.14))] text-[var(--ea-accent,#10b981)]"
                     : light

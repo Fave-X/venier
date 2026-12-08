@@ -9,25 +9,39 @@ interface VenueLeakageMatrixProps {
 
 export function VenueLeakageMatrix({ venues, light = false }: VenueLeakageMatrixProps) {
   const rows = venues.slice(0, 7);
-  const maxCost = Math.max(...rows.map((v) => v.total_hidden_cost_usd), 1);
+  const maxBps = Math.max(
+    ...rows.map((v) => Math.max(0, v.volume_weighted_cost_bps ?? 0)),
+    1
+  );
 
   return (
     <div className="grid gap-3.5">
       {rows.map((v, idx) => {
-        const pct = Math.max(3, (v.total_hidden_cost_usd / maxCost) * 100);
+        const vwBps = v.volume_weighted_cost_bps ?? 0;
+        const pct = Math.max(3, (Math.max(0, vwBps) / maxBps) * 100);
         return (
           <div key={v.pool_dex} className="grid gap-1.5">
             <div className="flex items-baseline justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono-tech font-semibold">{v.pool_dex}</span>
                 <span className={cn("text-xs tnum", light ? "text-[var(--ea-muted,#64748b)]" : "text-[#9ca3af]")}>
-                  {v.swap_count} swaps · {fmtUsd(v.total_volume_usd, 0)}
+                  {v.swap_count} trades · {fmtUsd(v.total_volume_usd, 0)}
                 </span>
+                {v.small_sample && (
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 font-mono-tech text-xs",
+                      light ? "bg-[#E9E8F8] text-[#4F4B73]" : "bg-white/10 text-[#9ca3af]"
+                    )}
+                  >
+                    &lt;3 trades
+                  </span>
+                )}
               </div>
               <div className="font-mono-tech tnum text-right">
-                <span className="font-semibold">{fmtUsd(v.total_hidden_cost_usd)}</span>
+                <span className="font-semibold">{fmtBps(v.volume_weighted_cost_bps)}</span>
                 <span className={cn("ml-2 text-xs", light ? "text-[var(--ea-muted,#64748b)]" : "text-[#9ca3af]")}>
-                  ({fmtBps(v.volume_weighted_cost_bps)})
+                  ({fmtUsd(v.total_hidden_cost_usd)})
                 </span>
               </div>
             </div>

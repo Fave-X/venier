@@ -6,11 +6,13 @@ import {
   fetchCuratedSnapshot,
   fetchJudgeSummary,
   fetchLiveWalletAudit,
+  fetchPopulationStudy,
 } from "@/lib/api";
 import { shortAddr } from "@/lib/utils";
 import { connectBrowserWallet, isValidSolanaPubkey } from "@/lib/wallet";
 import type {
   JudgeSummary,
+  PopulationStudy,
   ReceiptRecord,
   SwapRecord,
   Verdict,
@@ -22,6 +24,7 @@ const CURATED_SLUGS = ["meme-longtail", "xstocks-rwa", "tight-router"] as const;
 export function App() {
   const [activeView, setActiveView] = useState<ViewKey>("judge");
   const [judgeSummary, setJudgeSummary] = useState<JudgeSummary | null>(null);
+  const [populationStudy, setPopulationStudy] = useState<PopulationStudy | null>(null);
   const [curatedMap, setCuratedMap] = useState<Record<string, WalletSnapshot>>({});
   const [liveSnapshot, setLiveSnapshot] = useState<WalletSnapshot | null>(null);
   const [loadingInit, setLoadingInit] = useState(true);
@@ -45,14 +48,16 @@ export function App() {
     let cancelled = false;
     async function load() {
       try {
-        const [summary, meme, rwa, bench] = await Promise.all([
+        const [summary, study, meme, rwa, bench] = await Promise.all([
           fetchJudgeSummary(),
+          fetchPopulationStudy(),
           fetchCuratedSnapshot("meme-longtail"),
           fetchCuratedSnapshot("xstocks-rwa"),
           fetchCuratedSnapshot("tight-router"),
         ]);
         if (cancelled) return;
         setJudgeSummary(summary);
+        setPopulationStudy(study);
         setCuratedMap({
           "meme-longtail": meme,
           "xstocks-rwa": rwa,
@@ -281,6 +286,7 @@ export function App() {
     activeView,
     onSelectView: handleSelectView,
     judgeSummary,
+    populationStudy,
     activeSnapshot: combinedData.snapshot,
     swaps: combinedData.swaps,
     receiptCount: combinedData.receipts.length,

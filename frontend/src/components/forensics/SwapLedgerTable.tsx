@@ -22,6 +22,7 @@ const FILTERS: Array<Verdict | "ALL"> = [
   "FAIR",
   "THIN-BOOK",
   "ROUTING-LEAK",
+  "ADVERSE-FILL",
   "SANDWICH-PATTERN",
   "INCOMPLETE",
 ];

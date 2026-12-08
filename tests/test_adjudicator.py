@@ -89,8 +89,8 @@ class AdjudicatorVerdictTests(unittest.TestCase):
         raw_trade = _make_trade(kind="buy", fill_price_usd=0.995, volume_usd=1000.0)
         swap = adjudicator.normalize_wallet_trade(raw_trade)
         ts = swap["trade_epoch"]
-        # Pre-trade open = 1.000 -> fill 0.995 is -50 bps (price improvement!)
-        ohlcv_1s = _make_ohlcv(candles=[[ts, 1.000, 1.001, 0.995, 0.996, 1000.0]])
+        # Strictly prior 1s candle close = 1.000 -> fill 0.995 is -50 bps (price improvement!)
+        ohlcv_1s = _make_ohlcv(candles=[[ts - 1, 0.999, 1.001, 0.999, 1.000, 1000.0]])
         res = adjudicator.adjudicate_swap(
             swap,
             pool_ohlcv_1s=ohlcv_1s,
@@ -112,7 +112,7 @@ class AdjudicatorVerdictTests(unittest.TestCase):
         raw_trade = _make_trade(kind="buy", fill_price_usd=1.03, volume_usd=1200.0)
         swap = adjudicator.normalize_wallet_trade(raw_trade)
         ts = swap["trade_epoch"]
-        ohlcv_1s = _make_ohlcv(candles=[[ts, 1.00, 1.04, 1.00, 1.03, 1200.0]])
+        ohlcv_1s = _make_ohlcv(candles=[[ts - 1, 0.99, 1.01, 0.99, 1.00, 1200.0]])
         res = adjudicator.adjudicate_swap(
             swap,
             pool_ohlcv_1s=ohlcv_1s,
@@ -127,7 +127,7 @@ class AdjudicatorVerdictTests(unittest.TestCase):
         raw_trade = _make_trade(kind="buy", fill_price_usd=1.020, volume_usd=2000.0)
         swap = adjudicator.normalize_wallet_trade(raw_trade)
         ts = swap["trade_epoch"]
-        pool_ohlcv = _make_ohlcv(candles=[[ts, 1.0185, 1.021, 1.018, 1.020, 2000.0]])
+        pool_ohlcv = _make_ohlcv(candles=[[ts - 1, 1.018, 1.019, 1.018, 1.0185, 2000.0]])
         token_ohlcv = _make_ohlcv(candles=[[ts - 60, 1.000, 1.001, 0.999, 1.000, 500_000.0]])
         res = adjudicator.adjudicate_swap(
             swap,
@@ -287,6 +287,68 @@ class RiskAndAggregationTests(unittest.TestCase):
         self.assertEqual(len(card["lines"]), 3)
         self.assertIn("$50,000", card["lines"][0])
         self.assertIn("110.5 bps", card["lines"][2])
+
+    def test_pretrade_reference_avoids_self_open_uses_prior_close(self) -> None:
+        raw_trade = _make_trade(kind="buy", fill_price_usd=1.050, volume_usd=1000.0)
+        swap = adjudicator.normalize_wallet_trade(raw_trade)
+        ts = swap["trade_epoch"]
+        # Containing 1s candle has open == fill (1.050 -> self-reference 0 bps); strictly prior candle closed at 1.000
+        ohlcv_1s = _make_ohlcv(
+            candles=[
+                [ts, 1.050, 1.050, 1.050, 1.050, 1000.0],
+                [ts - 1, 0.998, 1.002, 0.998, 1.000, 400.0],
+            ]
+        )
+        res = adjudicator.adjudicate_swap(
+            swap,
+            pool_ohlcv_1s=ohlcv_1s,
+            pool_details=_make_pool_details(20_000.0),
+        )
+        self.assertEqual(res["benchmark_meta"]["price_field"], "prior_close")
+        self.assertEqual(res["ref_price_usd"], 1.0)
+        self.assertEqual(res["hidden_cost_bps"], 500.0)
+        self.assertEqual(res["verdict"], "THIN-BOOK")
+
+    def test_adverse_fill_when_no_cross_pool_routing_evidence(self) -> None:
+        raw_trade = _make_trade(kind="buy", fill_price_usd=1.010, volume_usd=2000.0)
+        swap = adjudicator.normalize_wallet_trade(raw_trade)
+        ts = swap["trade_epoch"]
+        # +100 bps on deep pool ($500k), with no >=75 bps cross-pool routing leak -> ADVERSE-FILL (not ROUTING-LEAK)
+        pool_ohlcv = _make_ohlcv(candles=[[ts - 1, 0.999, 1.001, 0.999, 1.000, 2000.0]])
+        token_ohlcv = _make_ohlcv(candles=[[ts - 60, 1.004, 1.005, 1.004, 1.005, 500_000.0]])
+        res = adjudicator.adjudicate_swap(
+            swap,
+            pool_ohlcv_1s=pool_ohlcv,
+            token_ohlcv_1m=token_ohlcv,
+            pool_details=_make_pool_details(500_000.0),
+        )
+        self.assertEqual(res["verdict"], "ADVERSE-FILL")
+        self.assertEqual(res["hidden_cost_bps"], 100.0)
+
+    def test_venue_ranking_enforces_min_swap_floor(self) -> None:
+        swaps = [
+            # 1-swap venue (pumpswap) has lowest bps (5 bps) but < 3 swaps -> small_sample=True
+            {"pool_dex": "pumpswap", "volume_usd": 1000.0, "hidden_cost_bps": 5.0, "hidden_cost_usd": 0.5, "verdict": "FAIR"},
+            # 3-swap venue A (raydium-clmm): 20 bps VWAP
+            {"pool_dex": "raydium-clmm", "volume_usd": 1000.0, "hidden_cost_bps": 20.0, "hidden_cost_usd": 2.0, "verdict": "FAIR"},
+            {"pool_dex": "raydium-clmm", "volume_usd": 1000.0, "hidden_cost_bps": 20.0, "hidden_cost_usd": 2.0, "verdict": "FAIR"},
+            {"pool_dex": "raydium-clmm", "volume_usd": 1000.0, "hidden_cost_bps": 20.0, "hidden_cost_usd": 2.0, "verdict": "FAIR"},
+            # 3-swap venue B (meteora): 90 bps VWAP
+            {"pool_dex": "meteora", "volume_usd": 1000.0, "hidden_cost_bps": 90.0, "hidden_cost_usd": 9.0, "verdict": "ADVERSE-FILL"},
+            {"pool_dex": "meteora", "volume_usd": 1000.0, "hidden_cost_bps": 90.0, "hidden_cost_usd": 9.0, "verdict": "ADVERSE-FILL"},
+            {"pool_dex": "meteora", "volume_usd": 1000.0, "hidden_cost_bps": 90.0, "hidden_cost_usd": 9.0, "verdict": "ADVERSE-FILL"},
+        ]
+        board = adjudicator.build_venue_leakage_leaderboard(swaps)
+        self.assertEqual(board[0]["pool_dex"], "meteora")
+        self.assertFalse(board[0]["small_sample"])
+        self.assertEqual(board[1]["pool_dex"], "raydium-clmm")
+        self.assertEqual(board[2]["pool_dex"], "pumpswap")
+        self.assertTrue(board[2]["small_sample"])
+
+        hm = adjudicator.compute_headline_metrics(swaps)
+        self.assertEqual(hm["best_venue_by_bps"], "raydium-clmm")
+        self.assertEqual(hm["worst_venue_by_bps"], "meteora")
+        self.assertEqual(hm["costliest_venue_by_usd"], "meteora")
 
 
 if __name__ == "__main__":

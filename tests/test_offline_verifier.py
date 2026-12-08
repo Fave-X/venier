@@ -77,7 +77,7 @@ def _build_realistic_bundle() -> dict:
     }
     pool_details = {"data": {"attributes": {"reserve_in_usd": "35000.0"}}}
     pool_ohlcv_1s = {
-        "data": {"attributes": {"ohlcv_list": [[trade_epoch, 140.0, 143.0, 140.0, 142.8, 714.0]]}},
+        "data": {"attributes": {"ohlcv_list": [[trade_epoch - 1, 139.5, 140.5, 139.5, 140.0, 714.0]]}},
         "meta": {"base": {"address": TOKEN_1, "symbol": "NVDAx"}},
     }
     token_info = {

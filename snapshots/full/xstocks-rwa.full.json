@@ -4,7 +4,7 @@
   "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
   "label": "Tokenized Stocks (xStocks / Ondo) Trader",
   "attribution": "Data by CoinGecko API",
-  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields.",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, ADVERSE-FILL, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
   "headline_metrics": {
     "total_swaps": 15,
     "scored_swaps": 15,
@@ -18,12 +18,16 @@
     "verdict_counts": {
       "FAIR": 13,
       "THIN-BOOK": 0,
-      "ROUTING-LEAK": 2,
+      "ROUTING-LEAK": 0,
+      "ADVERSE-FILL": 2,
       "SANDWICH-PATTERN": 0,
       "INCOMPLETE": 0
     },
     "worst_venue": "orca",
-    "best_venue": "raydium"
+    "worst_venue_by_bps": "orca",
+    "best_venue": "raydium-clmm",
+    "best_venue_by_bps": "raydium-clmm",
+    "costliest_venue_by_usd": "orca"
   },
   "venue_leaderboard": [
     {
@@ -35,7 +39,8 @@
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
       "avg_cost_bps": 25.64,
-      "volume_weighted_cost_bps": 24.09
+      "volume_weighted_cost_bps": 24.09,
+      "small_sample": false
     },
     {
       "pool_dex": "raydium-clmm",
@@ -46,7 +51,8 @@
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
       "avg_cost_bps": 5.21,
-      "volume_weighted_cost_bps": 21.17
+      "volume_weighted_cost_bps": 21.17,
+      "small_sample": false
     },
     {
       "pool_dex": "raydium",
@@ -57,7 +63,8 @@
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
       "avg_cost_bps": 38.13,
-      "volume_weighted_cost_bps": 38.22
+      "volume_weighted_cost_bps": 38.22,
+      "small_sample": true
     }
   ],
   "rwa_session_breakdown": {
@@ -77,13 +84,13 @@
   "retention_card": {
     "title": "How to Cut Your Next Loss",
     "lines": [
-      "1. 54.1% of your hidden cost ($11.20) came from routing to stale/suboptimal pools -> compare Jupiter's canonical route before signing.",
+      "1. 0.0% of your hidden cost ($0.00) came from routing to stale/suboptimal pools -> compare Jupiter's canonical route before signing.",
       "2. Split orders above $995 into <= $249 clips via Jupiter DCA / limit orders to cut AMM price impact.",
-      "3. Verify mint/freeze authority flags and trade tokenized stocks during US market hours (09:30-16:00 ET) for tighter spreads."
+      "3. Check mint/freeze authority flags and top-10 holder concentration before sizing into long-tail tokens."
     ],
     "total_hidden_cost_usd": 20.72,
     "thin_pool_cost_usd": 0,
-    "routing_leak_cost_usd": 11.2,
+    "routing_leak_cost_usd": 0,
     "sandwich_cost_usd": 0,
     "recommended_max_clip_usd": 249.0,
     "jupiter_split_simulation": {
@@ -142,12 +149,12 @@
       "hidden_cost_usd": 0.0061,
       "pool_reserve_usd": 240971.58,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+0.42 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+0.42 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 737.2637972427358,
-        "candle_ts": 1796595540,
+        "candle_ts": 1796595480,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 42,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -234,13 +241,13 @@
       "hidden_cost_usd": 0.1798,
       "pool_reserve_usd": 2749663.99,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+6.00 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+6.00 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 828.0910143013881,
-        "candle_ts": 1796595524,
-        "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "candle_ts": 1796595360,
+        "resolution": "minute",
+        "price_field": "prior_close",
+        "gap_sec": 104,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -325,13 +332,13 @@
       "hidden_cost_usd": 2.4553,
       "pool_reserve_usd": 3081053.27,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+9.87 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+9.87 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 828.0910143013881,
-        "candle_ts": 1796595480,
+        "candle_ts": 1796595360,
         "resolution": "minute",
-        "price_field": "open",
-        "gap_sec": 44,
+        "price_field": "prior_close",
+        "gap_sec": 104,
         "benchmark_scope": "token_canonical_pool"
       },
       "sandwich_proof": {
@@ -416,13 +423,13 @@
       "hidden_cost_bps": 52.6,
       "hidden_cost_usd": 4.8311,
       "pool_reserve_usd": 2336845.97,
-      "verdict": "ROUTING-LEAK",
-      "reason": "Fill deviated +52.60 bps from pre-trade market reference despite adequate pool liquidity.",
+      "verdict": "ADVERSE-FILL",
+      "reason": "Fill deviated +52.60 bps from pre-trade benchmark on a deep pool without >= 75 bps cross-pool routing evidence.",
       "benchmark_meta": {
         "ref_price_usd": 661.7939125550059,
-        "candle_ts": 1796595480,
+        "candle_ts": 1796595420,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 41,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -510,13 +517,13 @@
       "hidden_cost_usd": 1.2134,
       "pool_reserve_usd": 2343854.86,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+28.07 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+28.07 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 139.4490367485916,
-        "candle_ts": 1796595420,
+        "candle_ts": 1796595240,
         "resolution": "minute",
-        "price_field": "open",
-        "gap_sec": 52,
+        "price_field": "prior_close",
+        "gap_sec": 172,
         "benchmark_scope": "token_canonical_pool"
       },
       "sandwich_proof": {
@@ -604,13 +611,13 @@
       "hidden_cost_usd": 0.0,
       "pool_reserve_usd": 2336845.97,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+0.00 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+0.00 bps vs second prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 661.352319798162,
-        "candle_ts": 1796595412,
+        "candle_ts": 1796595410,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 1,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -696,13 +703,13 @@
       "hidden_cost_usd": 0.0,
       "pool_reserve_usd": 2336845.97,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+0.00 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+0.00 bps vs second prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 660.9270153032454,
-        "candle_ts": 1796595389,
+        "candle_ts": 1796595385,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 3,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -788,13 +795,13 @@
       "hidden_cost_usd": 0.0,
       "pool_reserve_usd": 2336845.97,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (-50.59 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (-50.59 bps vs second prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 657.5034349905901,
-        "candle_ts": 1796595375,
+        "candle_ts": 1796595373,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 1,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -880,12 +887,12 @@
       "hidden_cost_usd": 3.0431,
       "pool_reserve_usd": 3081053.27,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+30.54 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+30.54 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 830.8267913103704,
-        "candle_ts": 1796595360,
+        "candle_ts": 1796595300,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 15,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -972,12 +979,12 @@
       "hidden_cost_usd": 1.5311,
       "pool_reserve_usd": 3081053.27,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+17.82 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+17.82 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 830.8267913103704,
-        "candle_ts": 1796595360,
+        "candle_ts": 1796595300,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 4,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -1063,12 +1070,12 @@
       "hidden_cost_usd": 0.2707,
       "pool_reserve_usd": 2336845.97,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+10.83 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+10.83 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 660.7320869393377,
-        "candle_ts": 1796595240,
+        "candle_ts": 1796595180,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 31,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -1155,12 +1162,12 @@
       "hidden_cost_usd": 0.1358,
       "pool_reserve_usd": 2336845.97,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+5.43 bps vs minute open).",
+      "reason": "Fill within 50 bps calibrated band (+5.43 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 660.7320869393377,
-        "candle_ts": 1796595240,
+        "candle_ts": 1796595180,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 16,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -1247,13 +1254,13 @@
       "hidden_cost_usd": 0.006,
       "pool_reserve_usd": 2343854.86,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+0.12 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+0.12 bps vs second prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 140.8270366387827,
-        "candle_ts": 1796595248,
+        "candle_ts": 1796595242,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 5,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -1340,13 +1347,13 @@
       "hidden_cost_bps": 63.99,
       "hidden_cost_usd": 6.3696,
       "pool_reserve_usd": 3081053.27,
-      "verdict": "ROUTING-LEAK",
-      "reason": "Fill deviated +63.99 bps from pre-trade market reference despite adequate pool liquidity.",
+      "verdict": "ADVERSE-FILL",
+      "reason": "Fill deviated +63.99 bps from pre-trade benchmark on a deep pool without >= 75 bps cross-pool routing evidence.",
       "benchmark_meta": {
         "ref_price_usd": 833.4580793448746,
-        "candle_ts": 1796595180,
+        "candle_ts": 1796595120,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 41,
         "benchmark_scope": "token_canonical_pool"
       },

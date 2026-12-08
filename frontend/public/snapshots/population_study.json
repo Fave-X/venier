@@ -1,0 +1,749 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-08T20:54:18Z",
+  "attribution": "Data by CoinGecko API",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, ADVERSE-FILL, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
+  "study_scope": {
+    "cohort": "Active Solana long-tail megafilter + xStocks equity pools",
+    "max_swaps_per_wallet": 8,
+    "earliest_swap_utc": "2026-12-06T22:50:49Z",
+    "latest_swap_utc": "2026-12-08T20:53:45Z"
+  },
+  "total_wallets": 25,
+  "total_receipts": 522,
+  "headline_metrics": {
+    "total_swaps": 200,
+    "scored_swaps": 200,
+    "incomplete_swaps": 0,
+    "swaps_over_100bps": 9,
+    "pct_over_100bps": 4.5,
+    "total_volume_usd": 181884.95,
+    "total_hidden_cost_usd": 514.92,
+    "avg_hidden_cost_bps": 32.17,
+    "volume_weighted_cost_bps": 28.31,
+    "verdict_counts": {
+      "FAIR": 133,
+      "THIN-BOOK": 0,
+      "ROUTING-LEAK": 34,
+      "ADVERSE-FILL": 33,
+      "SANDWICH-PATTERN": 0,
+      "INCOMPLETE": 0
+    },
+    "worst_venue": "pumpswap",
+    "worst_venue_by_bps": "pumpswap",
+    "best_venue": "zerofi",
+    "best_venue_by_bps": "zerofi",
+    "costliest_venue_by_usd": "pumpswap"
+  },
+  "venue_leaderboard": [
+    {
+      "pool_dex": "pumpswap",
+      "swap_count": 177,
+      "scored_swaps": 177,
+      "total_volume_usd": 62758.54,
+      "total_hidden_cost_usd": 272.94,
+      "adverse_swaps_over_100bps": 8,
+      "sandwich_count": 0,
+      "avg_cost_bps": 33.99,
+      "volume_weighted_cost_bps": 43.49,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "raydium-clmm",
+      "swap_count": 6,
+      "scored_swaps": 6,
+      "total_volume_usd": 2228.69,
+      "total_hidden_cost_usd": 4.97,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 13.02,
+      "volume_weighted_cost_bps": 22.3,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "meteora",
+      "swap_count": 4,
+      "scored_swaps": 4,
+      "total_volume_usd": 243.78,
+      "total_hidden_cost_usd": 0.5,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 25.1,
+      "volume_weighted_cost_bps": 20.51,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "orca",
+      "swap_count": 6,
+      "scored_swaps": 6,
+      "total_volume_usd": 106582.81,
+      "total_hidden_cost_usd": 119.9,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 6.43,
+      "volume_weighted_cost_bps": 11.25,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "zerofi",
+      "swap_count": 4,
+      "scored_swaps": 4,
+      "total_volume_usd": 1808.54,
+      "total_hidden_cost_usd": 0.4,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 1.98,
+      "volume_weighted_cost_bps": 2.21,
+      "small_sample": false
+    },
+    {
+      "pool_dex": "humidifi",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 8198.23,
+      "total_hidden_cost_usd": 116.09,
+      "adverse_swaps_over_100bps": 1,
+      "sandwich_count": 0,
+      "avg_cost_bps": 141.6,
+      "volume_weighted_cost_bps": 141.6,
+      "small_sample": true
+    },
+    {
+      "pool_dex": "raydium",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 23.11,
+      "total_hidden_cost_usd": 0.12,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 51.51,
+      "volume_weighted_cost_bps": 51.93,
+      "small_sample": true
+    },
+    {
+      "pool_dex": "byreal",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 41.25,
+      "total_hidden_cost_usd": 0.0,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 0.0,
+      "volume_weighted_cost_bps": 0.0,
+      "small_sample": true
+    }
+  ],
+  "rwa_session_breakdown": {
+    "rwa_swap_count": 4,
+    "us_market_hours": {
+      "swap_count": 4,
+      "avg_cost_bps": 1.66,
+      "total_hidden_cost_usd": 0.11
+    },
+    "off_hours_and_weekend": {
+      "swap_count": 0,
+      "avg_cost_bps": null,
+      "total_hidden_cost_usd": 0
+    },
+    "off_hours_penalty_multiplier": null
+  },
+  "top_leaks": [
+    {
+      "trade_id": "solana_478726695_3QMTaBwofpcjLtW5Fh5pMSENfEVyhTEH7rmxTRZnAhYuDK4cv5JyHjv2GbWhoNp86tBJ38pFYEhvEvpYehjwtrzd_41_1796676324",
+      "tx_hash": "3QMTaBwofpcjLtW5Fh5pMSENfEVyhTEH7rmxTRZnAhYuDK4cv5JyHjv2GbWhoNp86tBJ38pFYEhvEvpYehjwtrzd",
+      "block_timestamp": "2026-12-07T20:45:14Z",
+      "pool_dex": "humidifi",
+      "target_symbol": "ZEC",
+      "kind": "sell",
+      "volume_usd": 8198.2324,
+      "hidden_cost_bps": 141.6,
+      "hidden_cost_usd": 116.087,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +141.60 bps vs canonical token reference (pool slippage 102.55 bps)."
+    },
+    {
+      "trade_id": "solana_478726332_4CeZEb9JrwbAhYc1QChTAzrFhGHtHXJ81Fnkdm7G6aYK1sCeJPU1aqHZeN2zEWzU4gxbZBzsqPzcojQeMvxdHovm_37_1796676253",
+      "tx_hash": "4CeZEb9JrwbAhYc1QChTAzrFhGHtHXJ81Fnkdm7G6aYK1sCeJPU1aqHZeN2zEWzU4gxbZBzsqPzcojQeMvxdHovm",
+      "block_timestamp": "2026-12-07T20:43:55Z",
+      "pool_dex": "orca",
+      "target_symbol": "cbBTC",
+      "kind": "sell",
+      "volume_usd": 40924.1974,
+      "hidden_cost_bps": 25.38,
+      "hidden_cost_usd": 103.8656,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+25.38 bps vs second prior_close)."
+    },
+    {
+      "trade_id": "solana_478725972_4i87dMkpQ2N5XprWeALnd3okAYJvVqzmh5B6926YDeaX8yZZtxcVc17jk27JKEoUZePC9eZuFvnvf1BgrENizJwE_418_1796676166",
+      "tx_hash": "4i87dMkpQ2N5XprWeALnd3okAYJvVqzmh5B6926YDeaX8yZZtxcVc17jk27JKEoUZePC9eZuFvnvf1BgrENizJwE",
+      "block_timestamp": "2026-12-07T20:42:40Z",
+      "pool_dex": "orca",
+      "target_symbol": "cbBTC",
+      "kind": "sell",
+      "volume_usd": 42098.3145,
+      "hidden_cost_bps": 3.64,
+      "hidden_cost_usd": 15.3238,
+      "verdict": "FAIR",
+      "reason": "Fill within 50 bps calibrated band (+3.64 bps vs minute prior_close)."
+    },
+    {
+      "trade_id": "solana_479132972_3AVuaRYpvq4xtzwFq4ewMLnCPSoePE4H9MBT8uK6HeV5G4gwU66HFeZbdpyXKdbnuMpbjistZ4a4wEF1K2aozMM1_30_1796763061",
+      "tx_hash": "3AVuaRYpvq4xtzwFq4ewMLnCPSoePE4H9MBT8uK6HeV5G4gwU66HFeZbdpyXKdbnuMpbjistZ4a4wEF1K2aozMM1",
+      "block_timestamp": "2026-12-08T20:50:56Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "ANTS",
+      "kind": "buy",
+      "volume_usd": 579.5872,
+      "hidden_cost_bps": 130.83,
+      "hidden_cost_usd": 7.5827,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +130.83 bps vs canonical token reference (pool slippage 84.22 bps)."
+    },
+    {
+      "trade_id": "solana_479129899_3kWD8ANLQJFvzY1SoVSYgTgM9tyau4M9SU1wmv88rBNEg9jJQPqHEGfsgAR4oTLUxh2rbuXP1CbGmvJ3oghiHzYq_30_1796762399",
+      "tx_hash": "3kWD8ANLQJFvzY1SoVSYgTgM9tyau4M9SU1wmv88rBNEg9jJQPqHEGfsgAR4oTLUxh2rbuXP1CbGmvJ3oghiHzYq",
+      "block_timestamp": "2026-12-08T20:39:56Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 690.1396,
+      "hidden_cost_bps": 102.2,
+      "hidden_cost_usd": 7.0532,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +102.20 bps vs canonical token reference (pool slippage 55.13 bps)."
+    },
+    {
+      "trade_id": "solana_479132916_2tNZNDZ58CFkqDpHR7rQthZnosHDRCefWMcQv6hT9PdEF6wXbsovXKBBer6bKbQY5AuwhhcybbcJbh8KXSjZrYLo_30_1796763047",
+      "tx_hash": "2tNZNDZ58CFkqDpHR7rQthZnosHDRCefWMcQv6hT9PdEF6wXbsovXKBBer6bKbQY5AuwhhcybbcJbh8KXSjZrYLo",
+      "block_timestamp": "2026-12-08T20:50:44Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "ANTS",
+      "kind": "buy",
+      "volume_usd": 581.9987,
+      "hidden_cost_bps": 114.97,
+      "hidden_cost_usd": 6.6912,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +114.97 bps vs canonical token reference (pool slippage 85.21 bps)."
+    },
+    {
+      "trade_id": "solana_479130071_4uXvvBThxrh1XKzsQ7mgnAsiVdcAVufT5MbAN21ffmKvnJrBPX2nh4cdZQEyK8qTyWfrgyA4t2WUq5vpXyN4rLQj_30_1796762436",
+      "tx_hash": "4uXvvBThxrh1XKzsQ7mgnAsiVdcAVufT5MbAN21ffmKvnJrBPX2nh4cdZQEyK8qTyWfrgyA4t2WUq5vpXyN4rLQj",
+      "block_timestamp": "2026-12-08T20:40:33Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 688.2322,
+      "hidden_cost_bps": 94.72,
+      "hidden_cost_usd": 6.5189,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +94.72 bps vs canonical token reference (pool slippage 75.18 bps)."
+    },
+    {
+      "trade_id": "solana_479130065_5SoM84iPVmdX6iH6SxL3zBXZQ18qcmi58cezYaNYFUyKaChY5tBEDHyNac54ugc2ryFqrrgVgxKjSNHpkjh1h7bw_30_1796762437",
+      "tx_hash": "5SoM84iPVmdX6iH6SxL3zBXZQ18qcmi58cezYaNYFUyKaChY5tBEDHyNac54ugc2ryFqrrgVgxKjSNHpkjh1h7bw",
+      "block_timestamp": "2026-12-08T20:40:31Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 686.1904,
+      "hidden_cost_bps": 94.57,
+      "hidden_cost_usd": 6.4893,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +94.57 bps vs canonical token reference (pool slippage 57.64 bps)."
+    },
+    {
+      "trade_id": "solana_479130051_28Y4UF7oqdKEY2zbrXYMT3hGpR3fndWF3TZkCB5pw688aKxGJxWBqybcZr4peKfkxBcxXX4acQdxXenWYs5kGSNy_30_1796762432",
+      "tx_hash": "28Y4UF7oqdKEY2zbrXYMT3hGpR3fndWF3TZkCB5pw688aKxGJxWBqybcZr4peKfkxBcxXX4acQdxXenWYs5kGSNy",
+      "block_timestamp": "2026-12-08T20:40:28Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 690.5466,
+      "hidden_cost_bps": 93.15,
+      "hidden_cost_usd": 6.4324,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +93.15 bps vs canonical token reference (pool slippage 55.76 bps)."
+    },
+    {
+      "trade_id": "solana_479130075_5wAuaCjKmUKYwsPWctjAm3oXMtZa7YC5qU5tD1ounizgoESehbPcVNsiKU5jrJSqBK4DEhq96aw9afnqyqrjfWpT_30_1796762438",
+      "tx_hash": "5wAuaCjKmUKYwsPWctjAm3oXMtZa7YC5qU5tD1ounizgoESehbPcVNsiKU5jrJSqBK4DEhq96aw9afnqyqrjfWpT",
+      "block_timestamp": "2026-12-08T20:40:33Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 686.721,
+      "hidden_cost_bps": 93.42,
+      "hidden_cost_usd": 6.4153,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +93.42 bps vs canonical token reference (pool slippage 73.88 bps)."
+    },
+    {
+      "trade_id": "solana_479130060_rjhnM6DmatnbQznqJqeWJNqmMBRXDkfKL2Euct2ytu19nyAfk1JWJHw1YXEDtJddB8xUyj6o6YjkCxCtj4aH1Gn_30_1796762436",
+      "tx_hash": "rjhnM6DmatnbQznqJqeWJNqmMBRXDkfKL2Euct2ytu19nyAfk1JWJHw1YXEDtJddB8xUyj6o6YjkCxCtj4aH1Gn",
+      "block_timestamp": "2026-12-08T20:40:30Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 687.0781,
+      "hidden_cost_bps": 92.37,
+      "hidden_cost_usd": 6.3465,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +92.37 bps vs canonical token reference (pool slippage 54.73 bps)."
+    },
+    {
+      "trade_id": "solana_479130037_BNZ6Y8FQ6yrWsbTrKBXXmtDyayovfhS1xa77M77AsnWfNnMroLRwVpcLkBKZq3Xkvn4icQV8c3p9BpTHpCD7dWU_30_1796762431",
+      "tx_hash": "BNZ6Y8FQ6yrWsbTrKBXXmtDyayovfhS1xa77M77AsnWfNnMroLRwVpcLkBKZq3Xkvn4icQV8c3p9BpTHpCD7dWU",
+      "block_timestamp": "2026-12-08T20:40:25Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 687.4603,
+      "hidden_cost_bps": 92.13,
+      "hidden_cost_usd": 6.3336,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +92.13 bps vs canonical token reference (pool slippage 55.53 bps)."
+    },
+    {
+      "trade_id": "solana_479132843_2P6RbyMsoyyLqJhDLWZquAKpkpzi8GEpVR8jD7THWWTh5ruo22C6U91kDgtJvupY4tigwe8bm8SeBxbH2K4wmvo2_30_1796763031",
+      "tx_hash": "2P6RbyMsoyyLqJhDLWZquAKpkpzi8GEpVR8jD7THWWTh5ruo22C6U91kDgtJvupY4tigwe8bm8SeBxbH2K4wmvo2",
+      "block_timestamp": "2026-12-08T20:50:29Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "ANTS",
+      "kind": "buy",
+      "volume_usd": 579.6675,
+      "hidden_cost_bps": 108.62,
+      "hidden_cost_usd": 6.2963,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +108.62 bps vs canonical token reference (pool slippage 72.36 bps)."
+    },
+    {
+      "trade_id": "solana_479130032_2qHbVFopU2gfxnua7RUxovbWnw57rMcWaZ7izHj4WrGpJYBAjJRRbJS53mfTewsyiWpauzsruvRBgKcUgR64SJ5A_30_1796762427",
+      "tx_hash": "2qHbVFopU2gfxnua7RUxovbWnw57rMcWaZ7izHj4WrGpJYBAjJRRbJS53mfTewsyiWpauzsruvRBgKcUgR64SJ5A",
+      "block_timestamp": "2026-12-08T20:40:24Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "QRL",
+      "kind": "buy",
+      "volume_usd": 689.9618,
+      "hidden_cost_bps": 91.12,
+      "hidden_cost_usd": 6.2869,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +91.12 bps vs canonical token reference (pool slippage 79.69 bps)."
+    },
+    {
+      "trade_id": "solana_479133518_3YB3UsPPnJ8TPJHA1sDcrwZGosN71dS33ApGSY86Gfc7wWhX6Qv5L9NZkVmq3C1xkEFQr9iHufBginnUCTs98Koy_30_1796763176",
+      "tx_hash": "3YB3UsPPnJ8TPJHA1sDcrwZGosN71dS33ApGSY86Gfc7wWhX6Qv5L9NZkVmq3C1xkEFQr9iHufBginnUCTs98Koy",
+      "block_timestamp": "2026-12-08T20:52:52Z",
+      "pool_dex": "pumpswap",
+      "target_symbol": "ANTS",
+      "kind": "buy",
+      "volume_usd": 581.8538,
+      "hidden_cost_bps": 107.51,
+      "hidden_cost_usd": 6.2555,
+      "verdict": "ROUTING-LEAK",
+      "reason": "Fill deviated +107.51 bps vs canonical token reference (pool slippage 55.3 bps)."
+    }
+  ],
+  "wallets": [
+    {
+      "wallet": "48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 113421.69,
+      "total_hidden_cost_usd": 235.68,
+      "volume_weighted_cost_bps": 20.78,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "9FMUjZHCJEeoz1Au9RB7RsgCEeaDfQ164TToKfixCSHi",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 5391.58,
+      "total_hidden_cost_usd": 5.68,
+      "volume_weighted_cost_bps": 10.53,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 0,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "DAqCpTpQN1JNCDYLXWir28q1J2eXSufiNNADsSnUQTBZ",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 364.09,
+      "total_hidden_cost_usd": 1.38,
+      "volume_weighted_cost_bps": 37.9,
+      "verdict_counts": {
+        "FAIR": 6,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "AFuci4nvdMxsgZnZWYH6YfZFY6c56jbir821ir7vrUuK",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 4518.13,
+      "total_hidden_cost_usd": 19.31,
+      "volume_weighted_cost_bps": 42.74,
+      "verdict_counts": {
+        "FAIR": 4,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 2,
+        "ADVERSE-FILL": 2,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "Fo6wEb62KqUPkrmvTaNHdmjYTNRoN4gyeQTdEyXj35gJ",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3482.18,
+      "total_hidden_cost_usd": 12.4,
+      "volume_weighted_cost_bps": 35.61,
+      "verdict_counts": {
+        "FAIR": 5,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 2,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "6mHC7Z3Jf9Nqy4dRuzWq6UGeYuxdWkn7f9FKT3TNvYCa",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 2131.97,
+      "total_hidden_cost_usd": 6.5,
+      "volume_weighted_cost_bps": 30.49,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "HLDWZDHwvV67isL16VUYCD6Muw1HtKZbRvJ3Pib81QCN",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 2821.46,
+      "total_hidden_cost_usd": 12.94,
+      "volume_weighted_cost_bps": 45.86,
+      "verdict_counts": {
+        "FAIR": 6,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 2,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "6ydPTAPjTfuiX58cceYx9Yp79FQTdhAcKvAV2iBLtWV2",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 2142.53,
+      "total_hidden_cost_usd": 6.52,
+      "volume_weighted_cost_bps": 30.43,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "2KWm3fv5Wrq5FQrA3nYyctNYNtPhGmppqNmPYRWeF8dk",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 1455.61,
+      "total_hidden_cost_usd": 6.4,
+      "volume_weighted_cost_bps": 43.97,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "61KU5JDmSpZrAuREMBF1qCPVKpXWVd6DwB3mbQoGNCfH",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 1453.74,
+      "total_hidden_cost_usd": 6.56,
+      "volume_weighted_cost_bps": 45.12,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "3vNLWX2uehipPCuEbBRo6kM5yQrZLJtwegxGWgq1auYb",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 1461.75,
+      "total_hidden_cost_usd": 6.51,
+      "volume_weighted_cost_bps": 44.54,
+      "verdict_counts": {
+        "FAIR": 7,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "2obncdyCGmbwYmLgwpJayCfD53M1Zxg393rAaf1TbRBm",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 798.84,
+      "total_hidden_cost_usd": 0.11,
+      "volume_weighted_cost_bps": 1.38,
+      "verdict_counts": {
+        "FAIR": 8,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 0,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "GeeZiHN9eq7S5ooJHVvLudRmkmZA6Sfyaa17bLsZFfJ",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3681.87,
+      "total_hidden_cost_usd": 12.69,
+      "volume_weighted_cost_bps": 34.47,
+      "verdict_counts": {
+        "FAIR": 6,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 0,
+        "ADVERSE-FILL": 2,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "3rTaywXuFiwyM7pzbMwgb3UsRpQLSYE1riDRCb2c2DBK",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3200.78,
+      "total_hidden_cost_usd": 13.35,
+      "volume_weighted_cost_bps": 41.71,
+      "verdict_counts": {
+        "FAIR": 4,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 2,
+        "ADVERSE-FILL": 2,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "4KZASj39MvDsCBRwaexKFfRccWVbBu8HvPKqWesQKRX8",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3678.68,
+      "total_hidden_cost_usd": 16.44,
+      "volume_weighted_cost_bps": 44.69,
+      "verdict_counts": {
+        "FAIR": 4,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 3,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "58wH8KSBp2ArsZR1kD64Q39th9vGhqfceKTTU1YP54RY",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3201.97,
+      "total_hidden_cost_usd": 16.9,
+      "volume_weighted_cost_bps": 52.78,
+      "verdict_counts": {
+        "FAIR": 4,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 3,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "F6mhLtD6nW24atf2oC1v2NqMgJiUTJ2VeovQ4ks56KZ",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 2866.33,
+      "total_hidden_cost_usd": 14.55,
+      "volume_weighted_cost_bps": 50.76,
+      "verdict_counts": {
+        "FAIR": 5,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 3,
+        "ADVERSE-FILL": 0,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "9WHsxjuyGtJKb367jzbMRTupbJazwbuTQuKTfQPmYzhJ",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3679.97,
+      "total_hidden_cost_usd": 16.11,
+      "volume_weighted_cost_bps": 43.78,
+      "verdict_counts": {
+        "FAIR": 4,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 3,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "9SFRvgymk5F2vsy9M725ntzhqtSfgpgSG4pmFHKbP7Y6",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 2870.69,
+      "total_hidden_cost_usd": 18.0,
+      "volume_weighted_cost_bps": 62.7,
+      "verdict_counts": {
+        "FAIR": 1,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 6,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "6pMK2WBEkqyz29teSbjEaZ5gPYnoRsFXnGbpJAGVsu4K",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3200.19,
+      "total_hidden_cost_usd": 20.24,
+      "volume_weighted_cost_bps": 63.25,
+      "verdict_counts": {
+        "FAIR": 3,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 2,
+        "ADVERSE-FILL": 3,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "CRvV3eTUaCouHDvvrNYYAYPMpCboy3aKN2wV2FSKEf63",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3198.97,
+      "total_hidden_cost_usd": 16.13,
+      "volume_weighted_cost_bps": 50.42,
+      "verdict_counts": {
+        "FAIR": 3,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 4,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "3ExiwcHYSR64Az5wxUgdEVjpqbaFtLdoDeuLHqKwFnm9",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3109.39,
+      "total_hidden_cost_usd": 9.48,
+      "volume_weighted_cost_bps": 30.49,
+      "verdict_counts": {
+        "FAIR": 6,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "3qTWMEhox5cMt3Aev2Wday6Jp5a1hiDbUsGsuc9LZQE3",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3198.33,
+      "total_hidden_cost_usd": 12.76,
+      "volume_weighted_cost_bps": 39.9,
+      "verdict_counts": {
+        "FAIR": 5,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 2,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "4JfENavyTkdTuqSZUQEdBd4afv3yvygJZCMoyMcrKkYR",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 2871.54,
+      "total_hidden_cost_usd": 13.41,
+      "volume_weighted_cost_bps": 46.7,
+      "verdict_counts": {
+        "FAIR": 5,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 2,
+        "ADVERSE-FILL": 1,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    },
+    {
+      "wallet": "Lfus7bFmAZMEfC12zQ9bA3kHkEMfLCKfohyJQseVcEC",
+      "total_swaps": 8,
+      "scored_swaps": 8,
+      "total_volume_usd": 3682.65,
+      "total_hidden_cost_usd": 14.9,
+      "volume_weighted_cost_bps": 40.46,
+      "verdict_counts": {
+        "FAIR": 5,
+        "THIN-BOOK": 0,
+        "ROUTING-LEAK": 1,
+        "ADVERSE-FILL": 2,
+        "SANDWICH-PATTERN": 0,
+        "INCOMPLETE": 0
+      }
+    }
+  ]
+}

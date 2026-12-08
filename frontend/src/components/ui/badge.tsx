@@ -1,4 +1,4 @@
-import { CheckCircle2, Droplets, HelpCircle, Route, ShieldAlert } from "lucide-react";
+import { AlertCircle, CheckCircle2, Droplets, HelpCircle, Route, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Verdict } from "@/types/autopsy";
 
@@ -34,6 +34,12 @@ const VERDICT_CONFIG: Record<
     Icon: Route,
     darkCls: "text-rose-200 border-rose-500/25 bg-rose-500/8",
     lightCls: "text-rose-900 border-rose-200 bg-rose-50/80",
+  },
+  "ADVERSE-FILL": {
+    label: "ADVERSE-FILL",
+    Icon: AlertCircle,
+    darkCls: "text-orange-200 border-orange-500/25 bg-orange-500/8",
+    lightCls: "text-orange-900 border-orange-200 bg-orange-50/85",
   },
   "SANDWICH-PATTERN": {
     label: "SANDWICH-PATTERN",

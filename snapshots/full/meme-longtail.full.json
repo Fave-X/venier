@@ -4,7 +4,7 @@
   "wallet": "48oXA5rKd8zeXVpSMh4CErRiCTHkUjYbhuEmoAqCGDFp",
   "label": "Long-Tail & Meme DEX Trader",
   "attribution": "Data by CoinGecko API",
-  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Execution Autopsy, not CoinGecko API fields.",
+  "disclaimer": "FAIR, THIN-BOOK, ROUTING-LEAK, ADVERSE-FILL, SANDWICH-PATTERN, and INCOMPLETE are deterministic verdicts computed by Venier, not CoinGecko API fields.",
   "headline_metrics": {
     "total_swaps": 11,
     "scored_swaps": 11,
@@ -12,63 +12,47 @@
     "swaps_over_100bps": 1,
     "pct_over_100bps": 9.1,
     "total_volume_usd": 100936.47,
-    "total_hidden_cost_usd": 318.51,
-    "avg_hidden_cost_bps": 36.81,
-    "volume_weighted_cost_bps": 31.56,
+    "total_hidden_cost_usd": 344.16,
+    "avg_hidden_cost_bps": 42.95,
+    "volume_weighted_cost_bps": 34.1,
     "verdict_counts": {
       "FAIR": 7,
       "THIN-BOOK": 2,
       "ROUTING-LEAK": 2,
+      "ADVERSE-FILL": 0,
       "SANDWICH-PATTERN": 0,
       "INCOMPLETE": 0
     },
-    "worst_venue": "zerofi",
-    "best_venue": "raydium-clmm"
+    "worst_venue": "meteora",
+    "worst_venue_by_bps": "meteora",
+    "best_venue": "zerofi",
+    "best_venue_by_bps": "zerofi",
+    "costliest_venue_by_usd": "zerofi"
   },
   "venue_leaderboard": [
-    {
-      "pool_dex": "zerofi",
-      "swap_count": 4,
-      "scored_swaps": 4,
-      "total_volume_usd": 87558.33,
-      "total_hidden_cost_usd": 226.11,
-      "adverse_swaps_over_100bps": 0,
-      "sandwich_count": 0,
-      "avg_cost_bps": 27.68,
-      "volume_weighted_cost_bps": 25.82
-    },
-    {
-      "pool_dex": "humidifi",
-      "swap_count": 2,
-      "scored_swaps": 2,
-      "total_volume_usd": 8429.61,
-      "total_hidden_cost_usd": 51.99,
-      "adverse_swaps_over_100bps": 0,
-      "sandwich_count": 0,
-      "avg_cost_bps": 49.94,
-      "volume_weighted_cost_bps": 61.68
-    },
     {
       "pool_dex": "meteora",
       "swap_count": 3,
       "scored_swaps": 3,
       "total_volume_usd": 4760.77,
-      "total_hidden_cost_usd": 39.61,
+      "total_hidden_cost_usd": 41.97,
       "adverse_swaps_over_100bps": 1,
       "sandwich_count": 0,
-      "avg_cost_bps": 32.69,
-      "volume_weighted_cost_bps": 83.2
+      "avg_cost_bps": 52.02,
+      "volume_weighted_cost_bps": 88.16,
+      "small_sample": false
     },
     {
-      "pool_dex": "byreal",
-      "swap_count": 1,
-      "scored_swaps": 1,
-      "total_volume_usd": 127.45,
-      "total_hidden_cost_usd": 0.43,
+      "pool_dex": "zerofi",
+      "swap_count": 4,
+      "scored_swaps": 4,
+      "total_volume_usd": 87558.33,
+      "total_hidden_cost_usd": 249.4,
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
-      "avg_cost_bps": 33.46,
-      "volume_weighted_cost_bps": 33.74
+      "avg_cost_bps": 30.09,
+      "volume_weighted_cost_bps": 28.48,
+      "small_sample": false
     },
     {
       "pool_dex": "raydium-clmm",
@@ -79,7 +63,32 @@
       "adverse_swaps_over_100bps": 0,
       "sandwich_count": 0,
       "avg_cost_bps": 62.73,
-      "volume_weighted_cost_bps": 63.01
+      "volume_weighted_cost_bps": 63.01,
+      "small_sample": true
+    },
+    {
+      "pool_dex": "humidifi",
+      "swap_count": 2,
+      "scored_swaps": 2,
+      "total_volume_usd": 8429.61,
+      "total_hidden_cost_usd": 51.99,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 49.94,
+      "volume_weighted_cost_bps": 61.68,
+      "small_sample": true
+    },
+    {
+      "pool_dex": "byreal",
+      "swap_count": 1,
+      "scored_swaps": 1,
+      "total_volume_usd": 127.45,
+      "total_hidden_cost_usd": 0.43,
+      "adverse_swaps_over_100bps": 0,
+      "sandwich_count": 0,
+      "avg_cost_bps": 33.46,
+      "volume_weighted_cost_bps": 33.74,
+      "small_sample": true
     }
   ],
   "rwa_session_breakdown": {
@@ -99,12 +108,12 @@
   "retention_card": {
     "title": "How to Cut Your Next Loss",
     "lines": [
-      "1. 61.6% of your hidden cost ($196.34) came from routing to stale/suboptimal pools -> compare Jupiter's canonical route before signing.",
+      "1. 57.0% of your hidden cost ($196.34) came from routing to stale/suboptimal pools -> compare Jupiter's canonical route before signing.",
       "2. Split orders above $5,211 into <= $1,303 clips via Jupiter DCA / limit orders to cut AMM price impact.",
       "3. Live Jupiter quote check on HYPE shows splitting into 4 clips saves ~5.1 bps ($9.31)."
     ],
-    "total_hidden_cost_usd": 318.51,
-    "thin_pool_cost_usd": 0.39,
+    "total_hidden_cost_usd": 344.16,
+    "thin_pool_cost_usd": 0.46,
     "routing_leak_cost_usd": 196.34,
     "sandwich_cost_usd": 0,
     "recommended_max_clip_usd": 1303.0,
@@ -205,13 +214,13 @@
       "hidden_cost_usd": 0.0998,
       "pool_reserve_usd": 100903.4,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+0.31 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+0.31 bps vs second prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 61.47066264732221,
-        "candle_ts": 1796594964,
+        "candle_ts": 1796594954,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 9,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -298,9 +307,9 @@
       "reason": "Fill deviated +86.21 bps vs canonical token reference (pool slippage 10.02 bps).",
       "benchmark_meta": {
         "ref_price_usd": 62.78943892042951,
-        "candle_ts": 1796594760,
+        "candle_ts": 1796594700,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 20,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -389,9 +398,9 @@
       "reason": "Adverse impact of +62.73 bps driven by thin pool reserves ($36,544).",
       "benchmark_meta": {
         "ref_price_usd": 62.78943892042951,
-        "candle_ts": 1796594760,
+        "candle_ts": 1796594700,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 20,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -480,9 +489,9 @@
       "reason": "Fill deviated +100.81 bps vs canonical token reference (pool slippage 9.53 bps).",
       "benchmark_meta": {
         "ref_price_usd": 62.78943892042951,
-        "candle_ts": 1796594760,
+        "candle_ts": 1796594700,
         "resolution": "minute",
-        "price_field": "open",
+        "price_field": "prior_close",
         "gap_sec": 20,
         "benchmark_scope": "token_canonical_pool"
       },
@@ -574,7 +583,7 @@
         "candle_ts": 1796594520,
         "resolution": "minute",
         "price_field": "prior_close",
-        "gap_sec": 68,
+        "gap_sec": 8,
         "benchmark_scope": "token_canonical_pool"
       },
       "sandwich_proof": {
@@ -658,13 +667,13 @@
       "hidden_cost_usd": 55.2006,
       "pool_reserve_usd": 273510.98,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+27.52 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+27.52 bps vs second prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 823.664738420591,
-        "candle_ts": 1796594588,
+        "candle_ts": 1796594570,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 17,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -749,13 +758,13 @@
       "hidden_cost_usd": 0.4264,
       "pool_reserve_usd": 200837.28,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+33.46 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+33.46 bps vs minute prior_close).",
       "benchmark_meta": {
         "ref_price_usd": 63.04746889379836,
-        "candle_ts": 1796594588,
-        "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "candle_ts": 1796594460,
+        "resolution": "minute",
+        "price_field": "prior_close",
+        "gap_sec": 68,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -842,10 +851,10 @@
       "reason": "Adverse impact of +99.56 bps driven by thin pool reserves ($52,261).",
       "benchmark_meta": {
         "ref_price_usd": 822.450694893903,
-        "candle_ts": 1796594588,
+        "candle_ts": 1796594565,
         "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
+        "price_field": "prior_close",
+        "gap_sec": 22,
         "benchmark_scope": "execution_pool"
       },
       "sandwich_proof": {
@@ -924,21 +933,21 @@
       "quote_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
       "volume_usd": 24183.3768,
       "fill_price_usd": 59.37064433,
-      "ref_price_usd": 59.33586376,
+      "ref_price_usd": 59.27880794,
       "pool_slippage_bps": 5.86,
-      "cross_pool_leak_bps": null,
-      "hidden_cost_bps": 5.86,
-      "hidden_cost_usd": 14.1715,
+      "cross_pool_leak_bps": 15.49,
+      "hidden_cost_bps": 15.49,
+      "hidden_cost_usd": 37.4601,
       "pool_reserve_usd": 132599.38,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+5.86 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+15.49 bps vs minute prior_close).",
       "benchmark_meta": {
-        "ref_price_usd": 59.33586376026219,
-        "candle_ts": 1796509992,
-        "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
-        "benchmark_scope": "execution_pool"
+        "ref_price_usd": 59.278807935218175,
+        "candle_ts": 1796509680,
+        "resolution": "minute",
+        "price_field": "prior_close",
+        "gap_sec": 252,
+        "benchmark_scope": "token_canonical_pool"
       },
       "sandwich_proof": {
         "detected": false,
@@ -1014,21 +1023,21 @@
       "quote_token": "So11111111111111111111111111111111111111112",
       "volume_usd": 29.8466,
       "fill_price_usd": 59.4376375,
-      "ref_price_usd": 59.41459577,
+      "ref_price_usd": 59.27880794,
       "pool_slippage_bps": 3.88,
-      "cross_pool_leak_bps": null,
-      "hidden_cost_bps": 3.88,
-      "hidden_cost_usd": 0.0116,
+      "cross_pool_leak_bps": 26.79,
+      "hidden_cost_bps": 26.79,
+      "hidden_cost_usd": 0.08,
       "pool_reserve_usd": 34280.95,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (+3.88 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+26.79 bps vs minute prior_close).",
       "benchmark_meta": {
-        "ref_price_usd": 59.41459576955816,
-        "candle_ts": 1796509992,
-        "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
-        "benchmark_scope": "execution_pool"
+        "ref_price_usd": 59.278807935218175,
+        "candle_ts": 1796509680,
+        "resolution": "minute",
+        "price_field": "prior_close",
+        "gap_sec": 252,
+        "benchmark_scope": "token_canonical_pool"
       },
       "sandwich_proof": {
         "detected": false,
@@ -1104,21 +1113,21 @@
       "quote_token": "So11111111111111111111111111111111111111112",
       "volume_usd": 802.681,
       "fill_price_usd": 59.44756885,
-      "ref_price_usd": 59.48686522,
+      "ref_price_usd": 59.27880794,
       "pool_slippage_bps": -6.61,
-      "cross_pool_leak_bps": null,
-      "hidden_cost_bps": -6.61,
-      "hidden_cost_usd": 0.0,
+      "cross_pool_leak_bps": 28.47,
+      "hidden_cost_bps": 28.47,
+      "hidden_cost_usd": 2.2852,
       "pool_reserve_usd": 417491.09,
       "verdict": "FAIR",
-      "reason": "Fill within 50 bps calibrated band (-6.61 bps vs second open).",
+      "reason": "Fill within 50 bps calibrated band (+28.47 bps vs minute prior_close).",
       "benchmark_meta": {
-        "ref_price_usd": 59.486865224486614,
-        "candle_ts": 1796509992,
-        "resolution": "second",
-        "price_field": "open",
-        "gap_sec": 0,
-        "benchmark_scope": "execution_pool"
+        "ref_price_usd": 59.278807935218175,
+        "candle_ts": 1796509680,
+        "resolution": "minute",
+        "price_field": "prior_close",
+        "gap_sec": 252,
+        "benchmark_scope": "token_canonical_pool"
       },
       "sandwich_proof": {
         "detected": false,

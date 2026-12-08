@@ -36,7 +36,7 @@ const WALLET_VIEWS: Array<{ key: ViewKey; label: string }> = [
   { key: "judge", label: "All 3" },
   { key: "meme-longtail", label: "Meme Trader" },
   { key: "xstocks-rwa", label: "xStocks Trader" },
-  { key: "tight-router", label: "Clean Trader" },
+  { key: "tight-router", label: "Small-Clip Trader" },
 ];
 
 const SIDEBAR_TABS: Array<{
@@ -70,8 +70,8 @@ const EXAMPLE_PREVIEWS: Array<{
   },
   {
     key: "tight-router",
-    title: "Clean Trader",
-    desc: "Well-routed benchmark swaps",
+    title: "Small-Clip Trader",
+    desc: "14/15 FAIR · $2.22 total lost",
   },
 ];
 
@@ -84,7 +84,7 @@ const AUDIT_STAGES: Array<{ label: string; state: ThinkingOrbState }> = [
 const GRADE_RULES: Array<{ verdict: Verdict; rule: string }> = [
   {
     verdict: "FAIR",
-    rule: "Lost <= 0.50% (50 bps) vs. the pre-trade CoinGecko price benchmark — clean execution.",
+    rule: "Lost <= 0.50% (50 bps) vs. the strictly pre-trade CoinGecko benchmark — clean fill.",
   },
   {
     verdict: "THIN-BOOK",
@@ -95,8 +95,12 @@ const GRADE_RULES: Array<{ verdict: Verdict; rule: string }> = [
     rule: "Lost > 0.50% while another Solana pool offered a >= 0.75% (75 bps) better price.",
   },
   {
+    verdict: "ADVERSE-FILL",
+    rule: "Lost > 0.50% on a deep pool without >= 0.75% cross-pool routing evidence.",
+  },
+  {
     verdict: "SANDWICH-PATTERN",
-    rule: "Same external wallet traded immediately before and after your swap within <= 2 Solana slots.",
+    rule: "Objective same-pool bracket pattern (A -> Victim -> A within <= 2 Solana slots; verified in unit tests).",
   },
   {
     verdict: "INCOMPLETE",
@@ -236,7 +240,9 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
   });
   const [copiedCli, setCopiedCli] = useState(false);
   const [gradesOpen, setGradesOpen] = useState(false);
+  const [studyOpen, setStudyOpen] = useState(false);
   const gradesDialogRef = useRef<HTMLDialogElement>(null);
+  const studyDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dlg = gradesDialogRef.current;
@@ -247,6 +253,16 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
       dlg.close();
     }
   }, [gradesOpen]);
+
+  useEffect(() => {
+    const dlg = studyDialogRef.current;
+    if (!dlg) return;
+    if (studyOpen && !dlg.open) {
+      dlg.showModal();
+    } else if (!studyOpen && dlg.open) {
+      dlg.close();
+    }
+  }, [studyOpen]);
 
   useEffect(() => {
     if (p.activeView === "live") {
@@ -265,10 +281,13 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
     ? featured.target_symbol || shortAddr(featured.target_token)
     : "No Trade";
 
-  const avgLossPct =
+  const vwapLossPct =
     p.metrics.volume_weighted_cost_bps != null
       ? (p.metrics.volume_weighted_cost_bps / 100).toFixed(2)
       : "0.00";
+  const study = p.populationStudy;
+  const worstByBps = p.metrics.worst_venue_by_bps ?? p.metrics.worst_venue ?? "—";
+  const costliestByUsd = p.metrics.costliest_venue_by_usd ?? p.metrics.worst_venue ?? "—";
 
   let liveDiagnosticNote: string | null = null;
   if (p.activeView === "live" && !p.auditLoading && !p.auditError) {
@@ -445,9 +464,43 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
                   <h1 className="mt-5 font-display-grotesk text-4xl font-bold tracking-tight text-[#1E1B3A] sm:text-6xl">
                     See what your Solana trades really cost.
                   </h1>
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4F4B73] text-pretty">
-                    Venier checks any Solana wallet against pre-trade market prices to reveal hidden slippage, poor DEX routing, and off-hours spreads — backed by verifiable on-chain proofs.
+                  <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#4F4B73] text-pretty">
+                    Venier checks any Solana wallet against strictly pre-trade market prices to expose hidden slippage, shallow pools, and suboptimal DEX routing — backed by SHA-256 receipts and Solana RPC slot confirmation.
                   </p>
+
+                  {study && (
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/80 px-4 py-3 backdrop-blur-sm">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#1E1B3A] tnum">
+                        <span className="font-semibold text-[#2E5BA8]">Mainnet Study:</span>
+                        <span>
+                          <strong>{study.total_wallets}</strong> wallets ·{" "}
+                          <strong>{study.headline_metrics.scored_swaps}</strong> trades
+                        </span>
+                        <span>
+                          <strong>{fmtUsd(study.headline_metrics.total_hidden_cost_usd)}</strong> hidden slippage
+                        </span>
+                        <span>
+                          <strong>{study.headline_metrics.pct_over_100bps}%</strong> lost &gt;1%
+                        </span>
+                        <span>
+                          Worst DEX (bps):{" "}
+                          <strong className="font-mono-tech">
+                            {study.headline_metrics.worst_venue_by_bps ??
+                              study.headline_metrics.worst_venue ??
+                              "—"}
+                          </strong>
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setStudyOpen(true)}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#2E2B59] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
+                      >
+                        <span>View Study</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
+                    </div>
+                  )}
                 </section>
 
                 {/* 2 Clean Onboarding Flashcards */}
@@ -521,13 +574,13 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
                     />{" "}
                     <span className="font-medium text-[#4F4B73]">lost to hidden slippage</span>
                   </h1>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4F4B73] text-pretty">
+                  <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[#4F4B73] text-pretty">
                     {p.activeView === "live"
-                      ? `Measured across ${p.metrics.scored_swaps} real Solana trades (${fmtUsd(p.metrics.total_volume_usd)} traded · ${avgLossPct}% avg loss) for your wallet.`
-                      : `Measured across ${p.metrics.scored_swaps} real Solana trades (${fmtUsd(p.metrics.total_volume_usd)} traded · ${avgLossPct}% avg loss) from ${p.headlineLabel}. Paste your wallet below to check yours.`}
+                      ? `Measured across ${p.metrics.scored_swaps} real Solana trades (${fmtUsd(p.metrics.total_volume_usd)} traded · ${vwapLossPct}% volume-weighted) for your wallet.`
+                      : `Measured across ${p.metrics.scored_swaps} real Solana trades (${fmtUsd(p.metrics.total_volume_usd)} traded · ${vwapLossPct}% volume-weighted) from ${p.headlineLabel}. Paste your wallet below to check yours.`}
                   </p>
                   {liveDiagnosticNote && (
-                    <p className="mt-2 max-w-2xl text-xs font-medium text-[#2E5BA8] text-pretty">
+                    <p className="mt-2 max-w-[58ch] text-xs font-medium text-[#2E5BA8] text-pretty">
                       {liveDiagnosticNote}
                     </p>
                   )}
@@ -629,15 +682,15 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
 
                       <dl className="mt-4 grid gap-3 text-xs">
                         <div className="flex items-baseline justify-between gap-2">
-                          <dt className="text-[#4F4B73]">Costliest DEX</dt>
+                          <dt className="text-[#4F4B73]">Worst DEX (bps)</dt>
                           <dd className="font-mono-tech font-semibold text-[#1E1B3A]">
-                            {p.metrics.worst_venue ?? "—"}
+                            {worstByBps}
                           </dd>
                         </div>
                         <div className="flex items-baseline justify-between gap-2">
-                          <dt className="text-[#4F4B73]">Tokenized Stocks</dt>
-                          <dd className="font-mono-tech font-semibold text-[#1E1B3A] tnum">
-                            {p.rwa.rwa_swap_count} trades
+                          <dt className="text-[#4F4B73]">Costliest ($)</dt>
+                          <dd className="font-mono-tech font-semibold text-[#1E1B3A]">
+                            {costliestByUsd}
                           </dd>
                         </div>
                         <div className="flex items-baseline justify-between gap-2">
@@ -706,7 +759,7 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
                       Cost by Solana DEX
                     </h2>
                     <span className="font-mono-tech text-xs text-[#4F4B73]">
-                      Costliest: {p.metrics.worst_venue ?? "—"}
+                      Worst (bps): {worstByBps} · Costliest ($): {costliestByUsd}
                     </span>
                   </div>
                   <VenueLeakageMatrix venues={p.venues} light />
@@ -865,14 +918,85 @@ export function StudioPeachBlue(p: StudioLayoutProps) {
         </ul>
       </dialog>
 
+      {/* Population Study Cohort Modal */}
+      {study && (
+        <dialog
+          ref={studyDialogRef}
+          closedby="any"
+          onClose={() => setStudyOpen(false)}
+          aria-labelledby="venier-study-title"
+          className="m-auto w-[min(94vw,680px)] max-h-[86vh] overflow-y-auto rounded-[24px] border border-[#E5E3F4] bg-white p-6 text-[#1E1B3A] shadow-2xl backdrop:bg-[#1E1B3A]/45 backdrop:backdrop-blur-xs"
+        >
+          <div className="flex items-start justify-between gap-3 border-b border-[#E5E3F4] pb-3.5">
+            <div>
+              <h3
+                id="venier-study-title"
+                className="text-base font-bold tracking-tight text-[#1E1B3A]"
+              >
+                {study.total_wallets}-Wallet Solana Execution Study
+              </h3>
+              <p className="mt-1 text-xs text-[#4F4B73]">
+                {study.headline_metrics.scored_swaps} scored trades ·{" "}
+                {fmtUsd(study.headline_metrics.total_volume_usd)} traded ·{" "}
+                {fmtUsd(study.headline_metrics.total_hidden_cost_usd)} lost (
+                {fmtBps(study.headline_metrics.volume_weighted_cost_bps)} VWAP) ·{" "}
+                <strong>Data by CoinGecko API</strong>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setStudyOpen(false)}
+              aria-label="Close population study"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D7D5EE] text-[#1E1B3A] hover:border-[#2E2B59] cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-3 border-b border-[#E5E3F4] pb-4 text-xs sm:grid-cols-4">
+            <div>
+              <span className="block text-[#4F4B73]">Trades &gt;1% Loss</span>
+              <strong className="mt-0.5 block font-mono-tech text-sm tnum">
+                {study.headline_metrics.swaps_over_100bps} ({study.headline_metrics.pct_over_100bps}%)
+              </strong>
+            </div>
+            <div>
+              <span className="block text-[#4F4B73]">Worst DEX (&ge;3 trades)</span>
+              <strong className="mt-0.5 block font-mono-tech text-sm">
+                {study.headline_metrics.worst_venue_by_bps ?? "—"}
+              </strong>
+            </div>
+            <div>
+              <span className="block text-[#4F4B73]">Best DEX (&ge;3 trades)</span>
+              <strong className="mt-0.5 block font-mono-tech text-sm text-[#2E5BA8]">
+                {study.headline_metrics.best_venue_by_bps ?? "—"}
+              </strong>
+            </div>
+            <div>
+              <span className="block text-[#4F4B73]">SHA-256 Receipts</span>
+              <strong className="mt-0.5 block font-mono-tech text-sm tnum">
+                {study.total_receipts}
+              </strong>
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <h4 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#4F4B73]">
+              Cohort DEX Execution Quality (Volume-Weighted bps)
+            </h4>
+            <VenueLeakageMatrix venues={study.venue_leaderboard} light />
+          </div>
+        </dialog>
+      )}
+
       {/* Minimal Single-Line Grounded Footer */}
       <footer className="border-t border-white/60 bg-white/45 px-6 py-3.5 text-xs text-[#4F4B73] backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-2">
           <span>
-            <strong>Data by CoinGecko API</strong> · Solana Mainnet RPC Transaction Verification
+            <strong>Data by CoinGecko API</strong> · Solana Mainnet RPC Slot Verification
           </span>
           <span>
-            Verdicts (FAIR, THIN-BOOK, ROUTING-LEAK, SANDWICH-PATTERN, INCOMPLETE) are computed deterministically by Venier, not CoinGecko API fields.
+            Verdicts (FAIR, THIN-BOOK, ROUTING-LEAK, ADVERSE-FILL, SANDWICH-PATTERN, INCOMPLETE) are deterministic Venier classifications, not CoinGecko API fields.
           </span>
         </div>
       </footer>
