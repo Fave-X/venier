@@ -1,17 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
   "functions": {
-    "api/*.py": {
+    "api/index.py": {
       "maxDuration": 60
     }
   },
   "rewrites": [
-    { "source": "/api/health", "destination": "/api/health.py" },
-    { "source": "/api/snapshots", "destination": "/api/snapshots.py" },
-    { "source": "/api/snapshots/:slug*", "destination": "/api/snapshots.py" },
-    { "source": "/api/audit", "destination": "/api/audit.py" },
+    { "source": "/api/(.*)", "destination": "/api/index.py?__route=$1" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
