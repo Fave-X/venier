@@ -1,0 +1,2 @@
+# Venier backend & forensic engine use Python 3.10+ standard library only.
+# Zero third-party Python packages are required for server or CLI execution.

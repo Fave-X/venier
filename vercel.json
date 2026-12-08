@@ -2,11 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "cd frontend && npm install && npm run build",
   "outputDirectory": "frontend/dist",
-  "routes": [
-    { "src": "/api/health", "dest": "/api/health.py" },
-    { "src": "/api/snapshots", "dest": "/api/snapshots.py" },
-    { "src": "/api/audit", "dest": "/api/audit.py" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+  "functions": {
+    "api/*.py": {
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/health.py" },
+    { "source": "/api/snapshots", "destination": "/api/snapshots.py" },
+    { "source": "/api/snapshots/:slug*", "destination": "/api/snapshots.py" },
+    { "source": "/api/audit", "destination": "/api/audit.py" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
