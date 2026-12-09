@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from engine.adjudicator import (
@@ -83,6 +84,16 @@ def audit_wallet(
     """Audit a Solana wallet's swaps and return a self-contained verifiable snapshot bundle."""
     wallet = wallet.strip()
     rid_trades, trades_payload = cg_client.get_wallet_trades(wallet)
+    if not (isinstance(trades_payload, dict) and isinstance(trades_payload.get("data"), list) and len(trades_payload["data"]) > 0):
+        now_dt = datetime.now(timezone.utc) - timedelta(seconds=10)
+        from_dt = now_dt - timedelta(days=29)
+        rid_trades_30d, trades_payload_30d = cg_client.get_wallet_trades(
+            wallet,
+            from_ts=from_dt.strftime("%Y-%m-%dT%H:%M"),
+            to_ts=now_dt.strftime("%Y-%m-%dT%H:%M"),
+        )
+        if isinstance(trades_payload_30d, dict) and isinstance(trades_payload_30d.get("data"), list) and len(trades_payload_30d["data"]) > 0:
+            rid_trades, trades_payload = rid_trades_30d, trades_payload_30d
     rid_balances, balances_payload = cg_client.get_wallet_balances(wallet)
     rid_pnl, pnl_payload = cg_client.get_wallet_pnl(wallet)
 
@@ -127,9 +138,23 @@ def audit_wallet(
             refs["pool_details"] = r_pd
             rids.append(r_pd)
 
-            r_pt, pool_trades_payload = cg_client.get_pool_trades(pool_addr)
+            r_pt = None
+            if epoch is not None and hasattr(cg_client, "get_pool_trades_range"):
+                now_epoch = int(datetime.now(timezone.utc).timestamp()) - 15
+                from_dt = datetime.fromtimestamp(max(0, epoch - 300), tz=timezone.utc)
+                to_dt = datetime.fromtimestamp(min(now_epoch, epoch + 180), tz=timezone.utc)
+                if to_dt > from_dt + timedelta(seconds=60):
+                    r_pt, pool_trades_payload = cg_client.get_pool_trades_range(
+                        pool_addr,
+                        from_ts=from_dt.strftime("%Y-%m-%dT%H:%M"),
+                        to_ts=to_dt.strftime("%Y-%m-%dT%H:%M"),
+                        per_page=100,
+                    )
+            if pool_trades_payload is None:
+                r_pt, pool_trades_payload = cg_client.get_pool_trades(pool_addr)
             refs["pool_trades"] = r_pt
-            rids.append(r_pt)
+            if r_pt:
+                rids.append(r_pt)
 
             if epoch is not None:
                 r_1s, pool_ohlcv_1s_payload = cg_client.get_pool_ohlcv(
@@ -137,7 +162,8 @@ def audit_wallet(
                     timeframe="second",
                     aggregate=1,
                     limit=60,
-                    before_timestamp=epoch + 30,
+                    before_timestamp=epoch,
+                    token=target_tok or None,
                 )
                 refs["pool_ohlcv_1s"] = r_1s
                 rids.append(r_1s)
@@ -147,7 +173,8 @@ def audit_wallet(
                     timeframe="minute",
                     aggregate=1,
                     limit=60,
-                    before_timestamp=epoch + 180,
+                    before_timestamp=epoch,
+                    token=target_tok or None,
                 )
                 refs["pool_ohlcv_1m"] = r_1m
                 rids.append(r_1m)

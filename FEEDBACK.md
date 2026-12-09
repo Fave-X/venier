@@ -30,17 +30,17 @@ curl -sS -H "x-cg-pro-api-key: $COINGECKO_API_KEY" \
 ]
 ```
 
-#### 2. Clarify `block_number` / Slot Semantics & Un-inverted Pool OHLCV Docs
-- **Observation:** `pool/{pool}/ohlcv/second` returns candles oriented to `meta.base.address`, which does not always match the trader's target token mint (forcing clients to inspect `meta.base` or pass a canonical token fallback). Adding `?invert=true` or highlighting base-orientation rules in OpenAPI docs prevents accidental reciprocal pricing bugs.
+#### 2. Document Solana `block_number` == Confirmation Slot & Surface `?token=<mint>` on Pool OHLCV
+- **Observation:** In `/reference/wallet-trades`, `data[].attributes.block_number` is documented generically as `"Block number of the trade"`. Cross-checking all 12 RPC-verified swaps in our Solana mainnet bundles against `getTransaction.result.slot` confirms **12/12 exact match (`diff = 0`, e.g. `478344058 == 478344058`)** — documenting explicitly that Solana `block_number` is the confirmation slot helps MEV/latency builders. Additionally, surfacing the existing `?token=<base|quote|address>` orientation parameter more prominently in Pool OHLCV examples prevents accidental reciprocal-price bugs when the target mint is the pool's quote token.
 - **Repro (`curl`):**
 ```bash
 curl -sS -H "x-cg-pro-api-key: $COINGECKO_API_KEY" \
-  "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ/ohlcv/second?aggregate=1&limit=100"
+  "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ/ohlcv/second?aggregate=1&limit=100&token=So11111111111111111111111111111111111111112"
 ```
 - **Observed Coverage (`04_pool_ohlcv_second.json`):** `count=100` candles spanning `128.0s` (`2026-12-03T22:24:14Z` -> `2026-12-03T22:26:22Z`), HTTP `200`, `1823.09 ms`.
 
-#### 3. Surface Solana-Supported `checks` on `/onchain/tokens/{mint}/info` & `/megafilter`
-- **Observation:** On Solana SPL tokens (even canonical USDC), `is_honeypot` returns `"unknown"` string while `mint_authority` and `freeze_authority` return `"yes"` / `"no"` strings. Documenting Solana-supported megafilter flags (`checks=good_gt_score`) right on the endpoint avoids invalid `no_honeypot` assumptions.
+#### 3. Surface Solana `is_honeypot` Limitations Directly on `/onchain/tokens/{mint}/info`
+- **Observation:** `/reference/pools-megafilter` clearly notes that `no_honeypot` is not supported for Solana (where `checks=good_gt_score` works cleanly), but `/reference/token-info-contract-address` returns `is_honeypot: "unknown"` even on canonical SPL tokens like USDC without explaining Solana support. Carrying that same Solana note onto Token Info docs (highlighting `mint_authority` and `freeze_authority` instead) helps developers build accurate Solana safety checks.
 - **Repro (`curl`):**
 ```bash
 curl -sS -H "x-cg-pro-api-key: $COINGECKO_API_KEY" \

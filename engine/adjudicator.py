@@ -434,12 +434,17 @@ def evaluate_wallet_balances(balances_payload: dict[str, Any] | None) -> dict[st
         if not isinstance(item, dict):
             continue
         if item.get("value_usd") is None:
+            bal = item.get("balance")
+            if bal is None and item.get("balance_raw") is not None and isinstance(item.get("decimals"), int):
+                raw_val = _safe_float(item.get("balance_raw"))
+                if raw_val is not None:
+                    bal = f"{raw_val / (10 ** int(item['decimals'])):.12g}"
             unvalued.append(
                 {
                     "address": item.get("address"),
                     "symbol": item.get("symbol"),
                     "name": item.get("name"),
-                    "balance": item.get("balance"),
+                    "balance": bal,
                     "total_reserve_in_usd": item.get("total_reserve_in_usd"),
                     "flag": "UNVALUED_OR_SPOOFED_TOKEN",
                 }

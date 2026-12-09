@@ -135,8 +135,29 @@ class CoinGeckoClient:
             return receipt_id, parsed_payload
         return receipt_id, None
 
-    def get_wallet_trades(self, wallet: str) -> tuple[str, Any]:
-        return self._get(f"/onchain/networks/solana/wallets/{wallet}/trades", tag="wallet_trades")
+    def get_wallet_trades(
+        self,
+        wallet: str,
+        *,
+        from_ts: str | int | None = None,
+        to_ts: str | int | None = None,
+        per_page: int | None = None,
+        cursor: str | None = None,
+    ) -> tuple[str, Any]:
+        params: dict[str, Any] = {}
+        # CoinGecko requires both `from` and `to` together (400 if only one is supplied).
+        if from_ts not in (None, "") and to_ts not in (None, ""):
+            params["from"] = from_ts
+            params["to"] = to_ts
+        if per_page is not None:
+            params["per_page"] = int(per_page)
+        if cursor:
+            params["cursor"] = cursor
+        return self._get(
+            f"/onchain/networks/solana/wallets/{wallet}/trades",
+            params=params or None,
+            tag="wallet_trades",
+        )
 
     def get_wallet_balances(self, wallet: str) -> tuple[str, Any]:
         return self._get(
@@ -163,10 +184,13 @@ class CoinGeckoClient:
         aggregate: int = 1,
         limit: int = 60,
         before_timestamp: int | None = None,
+        token: str | None = None,
     ) -> tuple[str, Any]:
         params: dict[str, Any] = {"aggregate": aggregate, "limit": limit}
         if before_timestamp is not None:
             params["before_timestamp"] = int(before_timestamp)
+        if token:
+            params["token"] = token
         return self._get(
             f"/onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}",
             params=params,
@@ -191,8 +215,35 @@ class CoinGeckoClient:
             tag=f"token_ohlcv_{timeframe}",
         )
 
-    def get_pool_trades(self, pool: str) -> tuple[str, Any]:
-        return self._get(f"/onchain/networks/solana/pools/{pool}/trades", tag="pool_trades")
+    def get_pool_trades(self, pool: str, *, trading_period: str | None = None) -> tuple[str, Any]:
+        params = {"trading_period": trading_period} if trading_period else None
+        return self._get(
+            f"/onchain/networks/solana/pools/{pool}/trades",
+            params=params,
+            tag="pool_trades",
+        )
+
+    def get_pool_trades_range(
+        self,
+        pool: str,
+        *,
+        from_ts: str | int,
+        to_ts: str | int,
+        per_page: int = 100,
+        token: str | None = None,
+    ) -> tuple[str, Any]:
+        params: dict[str, Any] = {
+            "from": from_ts,
+            "to": to_ts,
+            "per_page": int(per_page),
+        }
+        if token:
+            params["token"] = token
+        return self._get(
+            f"/onchain/networks/solana/pools/{pool}/trades/range",
+            params=params,
+            tag="pool_trades_range",
+        )
 
     def get_token_info(self, token: str) -> tuple[str, Any]:
         return self._get(f"/onchain/networks/solana/tokens/{token}/info", tag="token_info")
