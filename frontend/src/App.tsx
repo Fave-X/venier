@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ReceiptDrawer } from "@/components/ui/receipt-drawer";
+import { ThinkingOrb } from "@/components/ui/thinking-orb";
 import { StudioPeachBlue } from "@/layouts/StudioPeachBlue";
 import type { StudioLayoutProps, ViewKey } from "@/layouts/types";
 import {
@@ -276,8 +277,24 @@ export function App() {
 
   if (loadingInit) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#E9E8F8] text-[#1E1B3A] font-mono-tech text-xs">
-        Loading SHA-256 verified Solana execution snapshots...
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-[#1E1B3A]"
+        style={{
+          background:
+            "radial-gradient(1250px 880px at 14% 12%, rgba(141, 185, 240, 0.72), transparent 62%), radial-gradient(1100px 840px at 88% 86%, rgba(245, 182, 158, 0.68), transparent 60%), linear-gradient(135deg, #EDF2FC 0%, #E9E8F8 48%, #FBF0EC 100%)",
+        }}
+      >
+        <div className="rounded-full bg-white/70 p-4 shadow-[0_18px_48px_rgba(30,27,58,0.10)] ring-1 ring-[#D7D5EE] backdrop-blur-sm">
+          <ThinkingOrb size={84} state="searching" />
+        </div>
+        <div className="text-center">
+          <p className="text-base font-bold tracking-tight text-[#1E1B3A]">Venier</p>
+          <p className="mt-1 font-mono-tech text-xs text-[#4F4B73]">
+            Loading verified Solana execution data…
+          </p>
+        </div>
       </div>
     );
   }
