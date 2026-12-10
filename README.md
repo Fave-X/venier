@@ -2,7 +2,7 @@
 
 > *Paste any Solana wallet. See what its swaps really cost.*
 
-**Live Demo:** https://usevenier.vercel.app · **Judge Tour (Zero Auth):** https://usevenier.vercel.app/judge · **License:** [MIT](LICENSE)
+**Live Demo:** https://usevenier.vercel.app · **Judge Tour (Zero Auth):** https://usevenier.vercel.app/judge · **Demo Video** https://youtu.be/QvOtfIqMV4w · **License:** [MIT](LICENSE)
 
 Built for the **Superteam Earn × CoinGecko API "Long Tail" Solana Hackathon** (*Trading & Financial Markets* track).
 
