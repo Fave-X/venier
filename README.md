@@ -167,17 +167,6 @@ Visit `http://localhost:5173` (or `/judge` to open the 3 pre-audited mainnet sam
 
 ---
 
-## Built from 1 Dec 2026 (Build Log)
-
-| Date | Commit | Milestone |
-|---|---|---|
-| **2026-12-03** | `91f98d3` | Initialized repository, `.env` hygiene from commit #1, and Day-1 CoinGecko Analyst API schema probes |
-| **2026-12-06** | `fd83cc6` → `5157cc5` | Recorded `13/13` HTTP `200` CoinGecko endpoint receipts; built pure-Python forensic engine (`engine/`), Solana RPC verifier, offline SHA-256 snapshot verifier, API proxy, and 3 curated `/judge` mainnet bundles |
-| **2026-12-08** | `4b3af7d` → `8444def` | Shipped Peach & Powder Blue React 19 UI, animated Venier logo & `ThinkingOrb`, consolidated `api/index.py` for Vercel CLI 68.6, and deployed live at `https://usevenier.vercel.app` |
-| **2026-12-08** | *(this release)* | Fixed strictly pre-trade candle close rule (`$341.45` -> `$367.09`), added `ADVERSE-FILL` state, enforced `>= 3` swap venue ranking floor, ran live 25-wallet / 200-swap study (`$514.92` hidden cost, `522` SHA-256 receipts), updated `LIMITATIONS.md` & runnable curl `FEEDBACK.md`, added MIT `LICENSE` and product screenshots |
-
----
-
 ## Additional Documentation
 
 - [LIMITATIONS.md](LIMITATIONS.md) — Benchmark math conventions, pre-trade candle rules, venue sample floor, and methodology boundaries.
