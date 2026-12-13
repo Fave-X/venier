@@ -175,4 +175,33 @@ Visit `http://localhost:5173` (or `/judge` to open the 3 pre-audited mainnet sam
 
 ---
 
+<details>
+<summary>Code Map & Claim-to-Code Proof</summary>
+
+### Code Map
+- [`api/`](api/index.py) — Vercel Python serverless entrypoint routing `/api/health`, `/api/snapshots`, and `/api/audit`
+- [`engine/`](engine/adjudicator.py) — Deterministic trade adjudicator (`adjudicator.py`), CoinGecko client (`coingecko.py`), Solana RPC parser (`solana_rpc.py`), RWA session classifier (`rwa.py`), Jupiter split-clip estimator (`jupiter.py`), pipeline (`pipeline.py`), and receipts (`receipts.py`)
+- [`server/`](server/handlers.py) — Local Python stdlib HTTP proxy and handlers (`api.py`, `handlers.py`)
+- [`frontend/`](frontend/src/App.tsx) — React + TypeScript + Tailwind v4 UI and read-only Phantom/Solflare wallet connect
+- [`snapshots/`](snapshots/ui/population_study.json) — 25-wallet population study (`ui/population_study.json`) and 3 offline-verifiable `/judge` bundles (`full/*.full.json`)
+- [`evidence/`](evidence/population_study_receipts.json) — 522 deduplicated population study receipts and `13/13` live CoinGecko endpoint schema probes (`probe/`)
+- [`tests/`](tests/) — 34 deterministic unit, offline verifier, RWA/RPC, CoinGecko audit, and API proxy tests
+- [`docs/`](docs/SUBMISSION_KIT.md) — Product tour screenshots (`docs/img/`) and submission kit (`SUBMISSION_KIT.md`)
+
+### Claim-to-Code Proof
+| README Claim | Verified Implementation |
+|---|---|
+| Pre-trade prior-candle benchmark & 6-state deterministic adjudicator | [`engine/adjudicator.py`](engine/adjudicator.py) |
+| Venue VWAP leaderboard with `>= 3` swap sample floor | [`engine/adjudicator.py`](engine/adjudicator.py) |
+| Objective sandwich bracket detector (`<= 2` slots / `<= 1s` fallback) | [`tests/test_adjudicator.py`](tests/test_adjudicator.py) |
+| 25-wallet / 200-swap mainnet population study | [`run_population_study.py`](run_population_study.py) |
+| Offline SHA-256 receipt & bundle verifier (`0` API keys required) | [`verify_snapshot.py`](verify_snapshot.py) |
+| Server-side CoinGecko Analyst API + Solana RPC + RWA + Jupiter | [`engine/coingecko.py`](engine/coingecko.py) · [`engine/solana_rpc.py`](engine/solana_rpc.py) · [`engine/rwa.py`](engine/rwa.py) · [`engine/jupiter.py`](engine/jupiter.py) |
+| Consolidated Vercel serverless API proxy | [`api/index.py`](api/index.py) |
+| 34 deterministic unit, verifier, and API proxy tests | [`tests/`](tests/) |
+
+</details>
+
+---
+
 **Data by CoinGecko API** · Built with Python stdlib, React, TypeScript, Tailwind CSS, and Solana Mainnet RPC.
